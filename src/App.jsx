@@ -10,6 +10,8 @@ import AboutContactPage from './pages/AboutContactPage'
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import NoPage from './pages/NoPage'
+import LoginPage from './pages/LoginPage'
+import RegisterPage from './pages/RegisterPage'
 
 const App = () => {
   return (
@@ -18,6 +20,8 @@ const App = () => {
               <Routes>
                 <Route path='/' element={<Layout />} >
                   <Route index element={<HomePage />} />
+                  <Route path='/login' element={<LoginPage />} />
+                  <Route path='/register' element={<RegisterPage />} />
                   <Route path='/products' element={<ProductsPage />} />
                   <Route path='/add-to-cart' element={<AddToCartPage />} />
                   <Route path='/check-out' element={<CheckOutPage />} />
