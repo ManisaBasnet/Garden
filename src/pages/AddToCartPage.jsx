@@ -1,9 +1,10 @@
 import React from 'react'
+import AddToCart from '../components/AddToCart'
 
 const AddToCartPage = () => {
   return (
     <div>
-      Add to cart page
+      <AddToCart />
     </div>
   )
 }
