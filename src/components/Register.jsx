@@ -5,6 +5,7 @@ import 'react-toastify/dist/ReactToastify.css'; // Don't forget to import the CS
 
 // Import icons from react-icons
 import { FaEye, FaEyeSlash } from 'react-icons/fa'; 
+import { Link } from 'react-router-dom';
 
 const Register = () => {
     const [showPassword, setShowPassword] = useState(false);
@@ -25,7 +26,7 @@ const Register = () => {
     // funciton to register form submission
     const handleRegisterFormSubmit = (e) => {
         e.preventDefault(); // to avoid reload
-
+//
         // Clear previous error message
         setError(""); 
 
@@ -90,8 +91,16 @@ const Register = () => {
             theme: "dark",
         });
 
-        console.log("Form submitted");
+        console.log("Registered Form submitted");
         console.log(formData);
+
+        // resetting the form data
+        setFormData({
+             username: "",
+            email: "",
+            password: "",
+            confirm_password: ""
+        })
     };
 
     // function to handle input change 
@@ -206,10 +215,13 @@ const Register = () => {
                             <div>
                                 <button
                                     type="submit"
-                                    className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-200 ease-in-out transform hover:scale-105" // More engaging button style
+                                    className="cursor-pointer group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-200 ease-in-out transform hover:scale-105" // More engaging button style
                                 >
                                     Register Account
                                 </button>
+
+                                <div>
+                                    <p>Already have an Account? </p> <Link to="/login">Login</Link></div>
                             </div>
                         </form>
                     </div>

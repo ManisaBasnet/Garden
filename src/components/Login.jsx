@@ -1,8 +1,89 @@
-import React from 'react'
+import React, { useState } from 'react'
+import { toast, ToastContainer } from 'react-toastify';
+
+
+// Import icons from react-icons
+import { FaEye, FaEyeSlash } from 'react-icons/fa'; 
 
 const Login = () => {
+
+  // state for hide/view password
+   const [showPassword, setShowPassword] = useState(false);
+
+  //  funciton to toogle 
+  const togglePassword = () => setShowPassword(!showPassword);
+ 
+
+  // state management for login form 
+  const [formData, setFormData] = useState({
+          email: "",
+          password: "",
+      });
+
+  // state for error
+  const [error, setError] = useState("");
+  
+  // funciton to register form submission
+     const handleLoginFormSubmit = (e) => {
+        e.preventDefault(); // to avoid reload
+  
+         // Clear previous error message
+        setError(""); 
+
+        // client-side validation
+
+          // regex for input fields validation
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+       
+  
+          // verifying regex
+          // for email
+          if (!emailRegex.test(formData.email)) {
+              setError("Please enter a valid email address (e.g., example@domain.com).");
+              return;
+          }
+  
+  
+          // If all checks pass, clear any existing error and proceed
+          setError("");
+  
+          // react toast
+          toast.success('Welcome, Back login successfull!', {
+              position: "top-center",
+              autoClose: 1000,
+              hideProgressBar: false,
+              closeOnClick: false,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              theme: "dark",
+          });
+  
+          console.log("Login Form submitted");
+          console.log(formData);
+  
+          // resetting the form data
+          setFormData({
+              email: "",
+              password: "",
+          })
+      };
+  
+      // function to handle input change 
+      const handleInputChange = (e) => {
+          const { name, value } = e.target; // getting the value typed in form 
+          setFormData((prevData) => ({
+              ...prevData, // adding all the previous form data
+              [name]: value
+          }));
+      };
+        
+   
+      
+
   return (
     <section>
+      <ToastContainer />
     <div className="min-h-screen bg-white flex flex-col justify-center py-12 sm:px-6 lg:px-8">
   <div className="sm:mx-auto sm:w-full sm:max-w-md">
     <div className="bg-white py-8 px-4 shadow-lg sm:rounded-lg sm:px-10">
@@ -16,42 +97,82 @@ const Login = () => {
         </p>
       </div>
       {/* Form */}
-      <form className="space-y-6">
+      <form 
+        onSubmit={handleLoginFormSubmit}
+        className="space-y-6"
+      >
         {/* Email */}
         <div>
-          <label className="block text-sm font-medium text-gray-700" htmlFor="email">Email Address</label>
-          <input type="email" id="email" className="mt-1 block w-full px-3 py-2 sm:px-4 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 focus:outline-red-500" required />
+          <label 
+            className="block text-sm font-medium text-gray-700" htmlFor="email"
+          >   
+            Email Address
+          </label>
+          <input 
+            value={formData.email}
+            onChange={handleInputChange}
+            name='email'
+            type="email" 
+            id="email" 
+            className="mt-1 block w-full text-black px-3 py-2 sm:px-4 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 focus:outline-red-500" required />
         </div>
         {/* Password */}
         <div>
-          <label className="block text-sm font-medium text-gray-700" htmlFor="password">Password</label>
+          <label 
+            className="block text-sm font-medium text-gray-700" htmlFor="password"
+          >
+            Password
+          </label>
           <div className="mt-1 relative">
-            <input type="password" id="password" className="block w-full px-3 py-2 sm:px-4 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 focus:outline-red-500" required />
-            <button type="button" className="absolute inset-y-0 right-0 pr-3 flex items-center">
-              <svg className="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-              </svg>
-              <svg className="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
-              </svg>
+            <input 
+              value={formData.password}
+              onChange={handleInputChange}
+              type="password" 
+              id="password" 
+              name='password'
+              className="block w-full px-3 py-2 sm:px-4 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 focus:outline-red-500" 
+                required 
+              />
+            <button 
+              type="button" 
+              className="absolute inset-y-0 right-0 pr-3 flex items-center"> 
             </button>
           </div>
         </div>
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-2 sm:space-y-0">
           <div className="flex items-center">
-            <input type="checkbox" id="remember" className="h-4 w-4 text-red-600 focus:ring-red-500 border-gray-300 rounded" />
-            <label htmlFor="remember" className="ml-2 block text-sm text-gray-700">Remember me</label>
+            <input 
+              type="checkbox" 
+              id="remember" 
+              className="h-4 w-4 text-red-600 focus:ring-red-500 border-gray-300 rounded" 
+            />
+            <label 
+              htmlFor="remember" 
+              className="ml-2 block text-sm text-gray-700"
+            >
+              Remember me
+            </label>
+            {
+              error && <p className='text-red-600 text-sm font-medium animate-pulse'>{error}</p>
+            }
           </div>
           <a href="#" className="text-sm text-red-600 hover:text-red-700">Forgot password?</a>
         </div>
-        <button type="submit" className="w-full flex justify-center py-2 px-4 sm:py-3 border border-transparent rounded-lg shadow-sm text-sm sm:text-base font-medium text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
+        <button 
+          type="submit" 
+          className="cursor-pointer w-full flex justify-center py-2 px-4 sm:py-3 border border-transparent rounded-lg shadow-sm text-sm sm:text-base font-medium text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
+        >
           <span>Sign In</span>
         </button>
       </form>
       <p className="mt-6 text-center text-sm">
         Don't have an account?
-        <a href="#" className="font-medium text-red-600 hover:text-red-700">Sign up now</a>
+        <a 
+          href="#" 
+          className="font-medium text-red-600 hover:text-red-700"
+        >
+          Sign up now
+        </a>
       </p>
     </div>
   </div>
