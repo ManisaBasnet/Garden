@@ -1,65 +1,222 @@
-import React from 'react'
+
+import React, { useState } from 'react';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css'; // Don't forget to import the CSS for react-toastify
+
+// Import icons from react-icons
+import { FaEye, FaEyeSlash } from 'react-icons/fa'; 
 
 const Register = () => {
-  return (
-    <div>
-        <div class=" flex h-screen items-center justify-center px-4 sm:px-6 lg:px-8">
-    <div class="w-full max-w-md space-y-8">
-        <div class="bg-white shadow-md rounded-md p-6">
+    const [showPassword, setShowPassword] = useState(false);
 
-            <img class="mx-auto h-12 w-auto" src="https://www.svgrepo.com/show/499664/user-happy.svg" alt="" />
+    const togglePassword = () => setShowPassword(!showPassword);
 
-            <h2 class="my-3 text-center text-3xl font-bold tracking-tight text-gray-900">
-                Sign up for an account
-            </h2>
+    // creating state for register form
+    const [formData, setFormData] = useState({
+        username: "",
+        email: "",
+        password: "",
+        confirm_password: ""
+    });
 
+    // state for error
+    const [error, setError] = useState("");
 
-            <form class="space-y-6" method="POST">
+    // funciton to register form submission
+    const handleRegisterFormSubmit = (e) => {
+        e.preventDefault(); // to avoid reload
 
-                <div>
-                    <label for="new-password" class="block text-sm font-medium text-gray-700">Username</label>
-                    <div class="mt-1">
-                        <input name="username" type="username" required
-                            class="px-2 py-3 mt-1 block w-full rounded-md border border-gray-300 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-sky-500 sm:text-sm" />
+        // Clear previous error message
+        setError(""); 
+
+        // client-side validation
+        if (formData.password.length < 8) { // Updated to 8 as per regex
+            setError("Password must be at least 8 characters long.");
+            return;
+        }
+
+        // checking entered password and confirm_password of user
+        if (formData.password !== formData.confirm_password) {
+            setError("Passwords do not match.");
+            toast.error("Passwords do not match", {
+                position: "top-center",
+                autoClose: 5000,
+                hideProgressBar: false,
+                closeOnClick: false,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: "light",
+            });
+            return; // exit the function
+        }
+
+        // regex for input fields validation
+        const usernameRegex = /^[a-zA-Z0-9._-]{3,20}$/;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+}{"':;?/>.<,])(?!.*\s).{8,}$/;
+
+        // verifying regex
+        // for username
+        if (!usernameRegex.test(formData.username)) {
+            setError("Username must be 3-20 characters long and can only contain letters, numbers, dots, underscores, or hyphens.");
+            return;
+        }
+
+        // for email
+        if (!emailRegex.test(formData.email)) {
+            setError("Please enter a valid email address (e.g., example@domain.com).");
+            return;
+        }
+
+        // for password
+        if (!passwordRegex.test(formData.password)) {
+            setError("Password must be at least 8 characters long and include uppercase, lowercase, numbers, and special characters.");
+            return;
+        }
+
+        // If all checks pass, clear any existing error and proceed
+        setError("");
+
+        // react toast
+        toast.success('Thank you! User registered successfully', {
+            position: "top-center",
+            autoClose: 1000,
+            hideProgressBar: false,
+            closeOnClick: false,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: "dark",
+        });
+
+        console.log("Form submitted");
+        console.log(formData);
+    };
+
+    // function to handle input change 
+    const handleInputChange = (e) => {
+        const { name, value } = e.target; // getting the value typed in form 
+        setFormData((prevData) => ({
+            ...prevData, // adding all the previous form data
+            [name]: value
+        }));
+    };
+
+    return (
+        <div>
+            <ToastContainer />
+            <div className="flex h-screen items-center justify-center px-4 sm:px-6 lg:px-8 bg-gray-100"> {/* Added a background color */}
+                <div className="w-full max-w-md space-y-8">
+                    <div className="bg-white shadow-xl rounded-lg p-8 border border-gray-200"> {/* Enhanced shadow and border */}
+
+                        <h2 className="my-3 text-center text-4xl font-extrabold tracking-tight text-gray-900"> {/* Larger and bolder title */}
+                            Create an account 🚀
+                        </h2>
+
+                        {/* register form */}
+                        <form
+                            onSubmit={handleRegisterFormSubmit}
+                            className="space-y-6"
+                        >
+                            <div>
+                                <label
+                                    htmlFor="username"
+                                    className="block text-sm font-semibold text-gray-700 mb-1" // Bolder label
+                                >
+                                    Username
+                                </label>
+                                <div className="mt-1">
+                                    <input
+                                        value={formData.username}
+                                        onChange={handleInputChange}
+                                        id="username"
+                                        name="username"
+                                        type="text" // Changed to type="text" for username
+                                        autoComplete="username" // Added autocomplete
+                                        required
+                                        className="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition duration-150 ease-in-out" // Modernized input style
+                                    />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label
+                                    htmlFor="email"
+                                    className="block text-sm font-semibold text-gray-700 mb-1">Email</label>
+                                <div className="mt-1">
+                                    <input
+                                        value={formData.email}
+                                        onChange={handleInputChange}
+                                        id='email'
+                                        name="email"
+                                        type="email"
+                                        autoComplete="email" // Added autocomplete
+                                        required
+                                        className="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition duration-150 ease-in-out"
+                                    />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label htmlFor="password" className="block text-sm font-semibold text-gray-700 mb-1">Password</label>
+                                <div className="mt-1 relative rounded-md shadow-sm"> {/* Added relative for icon positioning */}
+                                    <input
+                                        value={formData.password}
+                                        onChange={handleInputChange}
+                                        id='password'
+                                        name="password"
+                                        type={showPassword ? "text" : "password"}
+                                        //  /* Dynamic type based on showPassword state */
+                                        autoComplete="new-password" // Added autocomplete
+                                        required
+                                        className="appearance-none block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm pr-10 transition duration-150 ease-in-out" // Added pr-10 for icon space
+                                    />
+                                    <div className="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer" onClick={togglePassword}>
+                                        {showPassword ? (
+                                            <FaEyeSlash className="h-5 w-5 text-gray-500 hover:text-gray-700" /> // React Icon for eye-slash
+                                        ) : (
+                                            <FaEye className="h-5 w-5 text-gray-500 hover:text-gray-700" /> // React Icon for eye
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label htmlFor="confirm_password" className="block text-sm font-semibold text-gray-700 mb-1">Confirm Password</label>
+                                <div className="mt-1">
+                                    <input
+                                        value={formData.confirm_password}
+                                        onChange={handleInputChange}
+                                        id='confirm_password'
+                                        name="confirm_password"
+                                        type={showPassword ? "text" : "password"} 
+                                        autoComplete="new-password" // Added autocomplete
+                                        required
+                                        className="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition duration-150 ease-in-out"
+                                    />
+                                </div>
+                            </div>
+
+                            {/* showing error if occurs */}
+                            {
+                                error && <p className='text-red-600 text-sm font-medium animate-pulse'>{error}</p> // More prominent error
+                            }
+
+                            <div>
+                                <button
+                                    type="submit"
+                                    className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-200 ease-in-out transform hover:scale-105" // More engaging button style
+                                >
+                                    Register Account
+                                </button>
+                            </div>
+                        </form>
                     </div>
                 </div>
-
-                <div>
-                    <label for="password" class="block text-sm font-medium text-gray-700">Email</label>
-                    <div class="mt-1">
-                        <input name="email" type="email-address" autocomplete="email-address" required
-                            class="px-2 py-3 mt-1 block w-full rounded-md border border-gray-300 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-sky-500 sm:text-sm" />
-                    </div>
-                </div>
-
-                <div>
-                    <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
-                    <div class="mt-1">
-                        <input name="password" type="password" autocomplete="password" required
-                            class="px-2 py-3 mt-1 block w-full rounded-md border border-gray-300 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-sky-500 sm:text-sm" />
-                    </div>
-                </div>
-
-                <div>
-                    <label for="password" class="block text-sm font-medium text-gray-700">Confirm Password</label>
-                    <div class="mt-1">
-                        <input name="confirm_password" type="password" autocomplete="confirm-password" required
-                            class="px-2 py-3 mt-1 block w-full rounded-md border border-gray-300 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-sky-500 sm:text-sm" />
-                    </div>
-                </div>
-
-                <div>
-                    <button type="submit"
-                        class="flex w-full justify-center rounded-md border border-transparent bg-sky-400 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-opacity-75 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2">Register
-                        Account
-                        </button>
-                </div>
-            </form>
+            </div>
         </div>
-    </div>
-</div> 
-    </div>
-  )
-}
+    );
+};
 
-export default Register
+export default Register;
