@@ -218,12 +218,18 @@ const Register = () => {
                                     className="cursor-pointer group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-200 ease-in-out transform hover:scale-105" // More engaging button style
                                 >
                                     Register Account
-                                </button>
-
-                                <div>
-                                    <p>Already have an Account? </p> <Link to="/login">Login</Link></div>
+                                </button> 
                             </div>
                         </form>
+                         <p className="mt-6 text-center text-sm">
+                                Already have an account?
+                                <Link 
+                                  to="/login" 
+                                  className="font-medium text-red-600 hover:text-red-700"
+                                >
+                                  Login now
+                                </Link>
+                              </p>
                     </div>
                 </div>
             </div>

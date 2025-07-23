@@ -4,6 +4,7 @@ import { toast, ToastContainer } from 'react-toastify';
 
 // Import icons from react-icons
 import { FaEye, FaEyeSlash } from 'react-icons/fa'; 
+import { Link } from 'react-router-dom';
 
 const Login = () => {
 
@@ -167,12 +168,12 @@ const Login = () => {
       </form>
       <p className="mt-6 text-center text-sm">
         Don't have an account?
-        <a 
-          href="#" 
+        <Link 
+          to="/register" 
           className="font-medium text-red-600 hover:text-red-700"
         >
           Sign up now
-        </a>
+        </Link>
       </p>
     </div>
   </div>
