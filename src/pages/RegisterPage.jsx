@@ -1,11 +1,13 @@
 import React from 'react'
+import Register from '../components/Register'
 
 const RegisterPage = () => {
   return (
-    <div>
-      Regitster page
-    </div>
+    <section>
+        <Register />
+    </section>
   )
+
 }
 
 export default RegisterPage
