@@ -128,12 +128,24 @@ const Login = () => {
             <input 
               value={formData.password}
               onChange={handleInputChange}
-              type="password" 
+              // type="password" 
+              type={showPassword ? "text" : "password"}
               id="password" 
               name='password'
+              autoComplete='password'
               className="block w-full px-3 py-2 sm:px-4 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 focus:outline-red-500" 
                 required 
               />
+              <div 
+                className="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer" 
+                onClick={togglePassword}
+              >
+                 {showPassword ? (
+                    <FaEyeSlash className="h-5 w-5 text-gray-500 hover:text-gray-700" /> // React Icon for eye-slash
+                     ) : (
+                           <FaEye className="h-5 w-5 text-gray-500 hover:text-gray-700" /> // React Icon for eye
+                          )}
+               </div>
             <button 
               type="button" 
               className="absolute inset-y-0 right-0 pr-3 flex items-center"> 

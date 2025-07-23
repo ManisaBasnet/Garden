@@ -168,7 +168,10 @@ const Register = () => {
                             </div>
 
                             <div>
-                                <label htmlFor="password" className="block text-sm font-semibold text-gray-700 mb-1">Password</label>
+                                <label htmlFor="password" className="block text-sm font-semibold text-gray-700 mb-1"
+                                >
+                                    Password
+                                </label>
                                 <div className="mt-1 relative rounded-md shadow-sm"> {/* Added relative for icon positioning */}
                                     <input
                                         value={formData.password}
