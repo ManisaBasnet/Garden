@@ -7,7 +7,7 @@ const Stats = () => {
         <div className="container mx-auto max-w-6xl">
           <div className="grid md:grid-cols-4 gap-8 text-center">
             <div>
-              <div className="text-4xl font-bold mb-2">38+</div>
+              <div className="text-4xl font-bold mb-2">25+</div>
               <p className="text-green-100">Years of Experience</p>
             </div>
             <div>

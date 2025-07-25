@@ -9,6 +9,7 @@ const Mission = () => {
         'Our love for plants drives everything we do. We carefully select each variety to ensure you get healthy, vibrant plants that will thrive in your space.',
       icon: <Heart className="w-8 h-8 text-green-600" />,
       bg: 'bg-green-100',
+      ring: 'ring-green-200',
     },
     {
       title: 'Expert Guidance',
@@ -16,6 +17,7 @@ const Mission = () => {
         'Our knowledgeable team provides personalized advice and support to help both beginners and experienced gardeners succeed.',
       icon: <Users className="w-8 h-8 text-blue-600" />,
       bg: 'bg-blue-100',
+      ring: 'ring-blue-200',
     },
     {
       title: 'Sustainable Practices',
@@ -23,6 +25,7 @@ const Mission = () => {
         "We're committed to environmentally friendly practices, from organic growing methods to eco-conscious packaging and pest management.",
       icon: <Sprout className="w-8 h-8 text-amber-600" />,
       bg: 'bg-amber-100',
+      ring: 'ring-amber-200',
     },
   ];
 
@@ -44,7 +47,7 @@ const Mission = () => {
             {missions.map((item, index) => (
               <div
                 key={index}
-                className="bg-white border-0 shadow-lg hover:shadow-xl transition-shadow rounded-lg"
+                className={`bg-white border border-gray-200 rounded-2xl shadow-md hover:shadow-xl hover:ring-1 transition-all ${item.ring}`}
               >
                 <div className="p-8 text-center">
                   <div className={`${item.bg} w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6`}>
