@@ -4,6 +4,7 @@ import { Facebook, Instagram, Twitter, Sprout } from "lucide-react";
 
 export default function Footer() {
   return (
+
     <footer className="bg-green-50 py-12 md:py-16 text-gray-700">
       <div className="container mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
         {/* Brand/Logo Section */}
@@ -66,6 +67,7 @@ export default function Footer() {
       </div>
     </footer>
   );
+
 }
 
 function MailIcon(props) {

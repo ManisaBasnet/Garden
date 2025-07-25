@@ -1,9 +1,10 @@
 import React from 'react'
+import FlowerBlogCards from '../components/FlowerBlogCards'
 
 const BlogPage = () => {
   return (
     <div>
-      Blog page
+      <FlowerBlogCards />
     </div>
   )
 }

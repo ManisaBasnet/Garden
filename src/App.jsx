@@ -4,12 +4,15 @@ import Layout from './layouts/Layout'
 import ProductsPage from './pages/ProductsPage'
 import AddToCartPage from './pages/AddToCartPage'
 import CheckOutPage from './pages/CheckOutPage'
-import BookedProductPage from './pages/BookedProductPage'
 import BlogPage from './pages/BlogPage'
 import AboutContactPage from './pages/AboutContactPage'
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import NoPage from './pages/NoPage'
+import LoginPage from './pages/LoginPage'
+import RegisterPage from './pages/RegisterPage'
+import ShoppingCartPage from './pages/ShoppingCartPage'
+import OrderHIstoryPage from './pages/OrderHIstoryPage'
 
 const App = () => {
   return (
@@ -19,10 +22,12 @@ const App = () => {
                 <Route path='/' element={<Layout />} >
                   <Route index element={<HomePage />} />
                   {/* <Route path='/home' element={<HomePage />} /> */}
+
                   <Route path='/products' element={<ProductsPage />} />
                   <Route path='/add-to-cart' element={<AddToCartPage />} />
+                  <Route path='/shopping-cart' element={<ShoppingCartPage />} />
                   <Route path='/check-out' element={<CheckOutPage />} />
-                  <Route path='/booked-products' element={<BookedProductPage />} />
+                  <Route path='/order-history' element={<OrderHIstoryPage />} />
                   <Route path='/blogs' element={<BlogPage />} />
                   <Route path='/about-us' element={<AboutContactPage />} />
                   <Route  path='*' element={<NoPage />} />

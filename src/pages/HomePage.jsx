@@ -68,6 +68,7 @@ export default function App() {
   }
 
   return (
+
     <div className="font-sans relative">
       {/* 🌿 Sliding Image Section */}
       <div className="h-screen w-full relative overflow-hidden">
@@ -257,6 +258,10 @@ export default function App() {
           </a>
         </div>
       </section>
+
+    <div>
+      This is Home page
+
     </div>
   );
 }
