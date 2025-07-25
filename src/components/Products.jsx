@@ -417,10 +417,12 @@ const ProductPage = () => {
     return matchesCategory && matchesSearch;
   });
 
-  const topProductIds = showMoreTop ? [1, 2, 17, 15, 5, 3, 10] : [1, 2, 17, 15];
+  const topProductIds = showMoreTop ? [1, 2, 17, 15, 5, 3, 10, 12] : [1, 2, 17, 15];
 
   const recentProductIds = showMoreRecent
-    ? [24, 23, 22, 20, 19, 18, 16]
+    ? [24, 23, 22, 20, 19, 18, 16, 17
+      
+    ]
     : [24, 23, 22, 20];
 
   const handleCart = (id) => {
