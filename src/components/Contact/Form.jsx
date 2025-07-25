@@ -40,7 +40,7 @@ const ContactForm = () => {
     e.preventDefault();
     setLoading(true);
 
-    const phoneRegex = /^\d{9,10}$/;
+    const phoneRegex = /^\+?[0-9]{7,15}$/;
     const emailRegex = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
     const nameRegex = /^[A-Za-z\s]+$/;
 
@@ -51,10 +51,11 @@ const ContactForm = () => {
     }
 
     if (!phoneRegex.test(formData.phone)) {
-      toast.error("Phone number must have 9 or 10 digits.");
+      toast.error("Please enter a valid phone number");
       setLoading(false);
       return;
     }
+    
 
     <ToastContainer
     position="top-right"
@@ -139,7 +140,7 @@ const ContactForm = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block font-medium text-gray-700 mb-2">Phone Number</label>
-                    <input type="tel" name="phone" value={formData.phone} onChange={handleInputChange} required placeholder="1234567890" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#45a837] outline-none" />
+                    <input type="tel" name="phone" value={formData.phone} onChange={handleInputChange} required placeholder="+12345678901" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#45a837] outline-none" />
                   </div>
                   <div>
                     <label className="block  font-medium text-gray-700 mb-2">Address</label>

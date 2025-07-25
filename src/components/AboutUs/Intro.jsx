@@ -18,14 +18,14 @@ const Intro = () => {
           <div className="space-y-6">
             <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
               <Leaf className="w-4 h-4 mr-2" />
-              Growing Since 2025
+              Growing Since 2000
             </span>
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
               Nurturing Nature,
               <span className="text-green-600"> Growing Dreams</span>
             </h1>
             <p className="text-lg text-gray-600 leading-relaxed text-justify">
-              For over three decades, Green Haven Nursery has been your trusted partner in creating beautiful gardens
+              For over two decades, Green Haven Nursery has been your trusted partner in creating beautiful gardens
               and green spaces. From humble beginnings as a small family business, we've grown into the region's
               premier destination for plants, seeds, and gardening supplies.
             </p>
@@ -58,7 +58,7 @@ const Intro = () => {
                   <Award className="w-6 h-6 text-[#45a837]" />
                 </div>
                 <div>
-                  <p className="font-semibold text-gray-900">38+ Years</p>
+                  <p className="font-semibold text-gray-900">25+ Years</p>
                   <p className="text-sm text-gray-600">of Excellence</p>
                 </div>
               </div>
