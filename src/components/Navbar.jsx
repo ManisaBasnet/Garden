@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { Menu, X, Leaf, ShoppingCart, User, UserPlus } from "lucide-react"
+import { Link } from "react-router-dom"
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -56,16 +57,22 @@ export default function Navbar() {
               </button>
 
               {/* Login Button */}
-              <button className="flex items-center space-x-1 px-4 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors duration-200">
+              <Link to='/login'>
+                 <button className="flex items-center space-x-1 px-4 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors duration-200 cursor-pointer">
                 <User className="w-4 h-4" />
                 <span className="text-sm font-medium">Login</span>
               </button>
+              </Link>
+             
 
               {/* Register Button */}
-              <button className="flex items-center space-x-1 px-4 py-2 bg-green-600 text-white hover:bg-green-700 rounded-md transition-colors duration-200">
+              <Link to='/register'>
+                 <button className="flex items-center space-x-1 px-4 py-2 bg-green-600 text-white hover:bg-green-700 rounded-md transition-colors duration-200 cursor-pointer">
                 <UserPlus className="w-4 h-4" />
                 <span className="text-sm font-medium">Register</span>
               </button>
+              </Link>
+             
             </div>
           </div>
 
