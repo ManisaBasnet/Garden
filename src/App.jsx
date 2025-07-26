@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import HomePage from './pages/HomePage'
 import Layout from './layouts/Layout'
 // import ProductsPage from './pages/ProductsPage'
@@ -8,7 +8,7 @@ import BlogPage from './pages/BlogPage'
 import AboutContactPage from './pages/AboutContactPage'
 
 
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import NoPage from './pages/NoPage'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
@@ -19,9 +19,19 @@ import ProductPage from './pages/ProductPage'
 import ProductDetailPage from './pages/ProductDetailPage'
 
 const App = () => {
+
+  // using location for scroll to top
+  const location = useLocation();
+
+  // creating function to scroll top on page change
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [location.pathname]);
+
+
   return (
     <>
-       <BrowserRouter>
+       {/* <BrowserRouter> */}
               <Routes>
                 <Route path='/' element={<Layout />} >
                   <Route index element={<HomePage />} />
@@ -40,7 +50,7 @@ const App = () => {
                   <Route  path='*' element={<NoPage />} />
                 </Route>  
               </Routes>
-            </BrowserRouter>
+            {/* </BrowserRouter> */}
     </>
   )
 }
