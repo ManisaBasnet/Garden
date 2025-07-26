@@ -258,10 +258,6 @@ export default function App() {
           </a>
         </div>
       </section>
-
-    <div>
-      This is Home page
-
-    </div>
+      </div>
   );
 }
