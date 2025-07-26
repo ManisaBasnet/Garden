@@ -12,7 +12,6 @@ const Contact = () => {
             Visit our nursery today or browse our online catalog to discover the perfect plants for your space.
           </p>
           
-          
         </div>
       </section>
 
