@@ -90,7 +90,7 @@ const Login = () => {
     <div className="bg-white py-8 px-4 shadow-lg sm:rounded-lg sm:px-10">
       {/* Header */}
       <div className="text-center mb-8">
-        <h2 className="text-2xl sm:text-3xl font-bold text-red-600">
+        <h2 className="text-2xl sm:text-3xl font-bold text-black">
           Welcome Back
         </h2>
         <p className="mt-2 text-sm sm:text-base text-gray-600">
@@ -115,7 +115,7 @@ const Login = () => {
             name='email'
             type="email" 
             id="email" 
-            className="mt-1 block w-full text-black px-3 py-2 sm:px-4 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 focus:outline-red-500" required />
+            className="mt-1 block w-full text-black px-3 py-2 sm:px-4 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#4F39F6] focus:border-[#4F39F6] focus:outline-[#4F39F6]" required />
         </div>
         {/* Password */}
         <div>
@@ -133,7 +133,7 @@ const Login = () => {
               id="password" 
               name='password'
               autoComplete='password'
-              className="block w-full px-3 py-2 sm:px-4 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 focus:outline-red-500" 
+              className="block w-full px-3 py-2 sm:px-4 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#4F39F6] focus:border-[#4F39F6] focus:outline-[#4F39F6]" 
                 required 
               />
               <div 
@@ -157,7 +157,7 @@ const Login = () => {
             <input 
               type="checkbox" 
               id="remember" 
-              className="h-4 w-4 text-red-600 focus:ring-red-500 border-gray-300 rounded" 
+              className="h-4 w-4 text-[#4F39F6] focus:ring-[#4F39F6] border-gray-300 rounded" 
             />
             <label 
               htmlFor="remember" 
@@ -173,18 +173,18 @@ const Login = () => {
         </div>
         <button 
           type="submit" 
-          className="cursor-pointer w-full flex justify-center py-2 px-4 sm:py-3 border border-transparent rounded-lg shadow-sm text-sm sm:text-base font-medium text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
+          className="cursor-pointer w-full flex justify-center py-2 px-4 sm:py-3 border border-transparent rounded-lg shadow-sm text-sm sm:text-base font-medium text-white bg-[#4F39F6] hover:bg-[#4F39F6] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#4F39F6]"
         >
-          <span>Sign In</span>
+          <span>Log In</span>
         </button>
       </form>
       <p className="mt-6 text-center text-sm">
         Don't have an account?
         <Link 
           to="/register" 
-          className="font-medium text-red-600 hover:text-red-700"
+          className="font-medium text-[#4F39F6] hover:text-[#4F39F6]"
         >
-          Sign up now
+          Register now
         </Link>
       </p>
     </div>
