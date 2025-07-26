@@ -124,7 +124,7 @@ const HeroSlider = ({ slides, isLoading, setIsLoading }) => {
   }, [isLoading, slides.length]);
 
   return (
-    <div className="h-screen w-full relative overflow-hidden">
+    <div className="h-screen w-full  relative overflow-hidden">
       {slides.map((slide, index) => (
         <div
           key={index}

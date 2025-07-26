@@ -276,6 +276,7 @@ import { slidesData } from "../components/home-page/data";
 import TopProductsSection from "../components/product-page/TopProductsSection";
 import { Link } from "react-router-dom";
 
+
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
 
@@ -305,8 +306,8 @@ export default function Home() {
         {/* ✅ Why Choose GreenHaven Section */}
         <WhyChooseSection />
 
-        {/* 🌱 Popular Garden Essentials Section
-        <PopularEssentialsSection /> */}
+        {/* 🌱 Popular Garden Essentials Section */}
+        {/* <PopularEssentialsSection /> */}
 
          <div className="max-w-7xl mx-auto px-6 py-12">
           <TopProductsSection 
@@ -323,6 +324,9 @@ export default function Home() {
           </button>
         </Link>
       </div>
+
+        
+
          </div>
       
       </div>
