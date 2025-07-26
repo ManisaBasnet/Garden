@@ -11,11 +11,11 @@ export default function Navbar() {
   }
 
   const navItems = [
-    { name: "Home", href: "#home" },
-    { name: "About Us", href: "#about" },
-    { name: "Products", href: "#products" },
-    { name: "Blog", href: "#blog" },
-    { name: "Contact", href: "#contact" },
+    { name: "Home", href: "/" },
+    { name: "About Us", href: "/about-us" },
+    { name: "Products", href: "/products" },
+    { name: "Blog", href: "/blogs" },
+    { name: "Contact", href: "/about-us" },
   ]
 
   return (
@@ -121,10 +121,5 @@ export default function Navbar() {
         </div>
       </div>
     </nav>
-
-    <div>
-      
-    </div>
-
   )
 }

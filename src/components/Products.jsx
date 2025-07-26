@@ -400,6 +400,7 @@ const ProductCard = ({ product, onCart, onWishlist, wishlist, isInCart }) => {
     </div>
   );
 };
+
 const ProductPage = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [cart, setCart] = useState([]);
@@ -411,7 +412,7 @@ const ProductPage = () => {
   const filteredProducts = allProducts.filter((product) => {
     const matchesCategory =
       selectedCategory === "All" || product.category === selectedCategory;
-    const matchesSearch =
+    const matchesSearch = 
       product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       product.desc.toLowerCase().includes(searchTerm.toLowerCase());
     return matchesCategory && matchesSearch;
