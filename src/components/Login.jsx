@@ -169,7 +169,7 @@ const Login = () => {
               error && <p className='text-red-600 text-sm font-medium animate-pulse'>{error}</p>
             }
           </div>
-          <a href="#" className="text-sm text-red-600 hover:text-red-700">Forgot password?</a>
+          <Link to="/forgot-password" className="text-sm text-red-600 hover:text-red-700">Forgot password?</Link>
         </div>
         <button 
           type="submit" 

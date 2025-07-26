@@ -1,11 +1,12 @@
 import React from 'react'
 import HomePage from './pages/HomePage'
 import Layout from './layouts/Layout'
-import ProductsPage from './pages/ProductsPage'
+// import ProductsPage from './pages/ProductsPage'
 import AddToCartPage from './pages/AddToCartPage'
 import CheckOutPage from './pages/CheckOutPage'
 import BlogPage from './pages/BlogPage'
 import AboutContactPage from './pages/AboutContactPage'
+
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import NoPage from './pages/NoPage'
@@ -13,6 +14,9 @@ import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import ShoppingCartPage from './pages/ShoppingCartPage'
 import OrderHIstoryPage from './pages/OrderHIstoryPage'
+import WishlistPage from './pages/WishlistPage'
+import ProductPage from './pages/ProductPage'
+import ProductDetailPage from './pages/ProductDetailPage'
 
 const App = () => {
   return (
@@ -23,7 +27,10 @@ const App = () => {
                   <Route index element={<HomePage />} />
                   <Route path='/login' element={<LoginPage />} />
                   <Route path='/register' element={<RegisterPage />} />
-                  <Route path='/products' element={<ProductsPage />} />
+                  <Route path='/products' element={<ProductPage />} />
+                  <Route path="/product/:id" element={<ProductDetailPage/>} /> 
+                  {/* Dynamic route for product details */}
+                  <Route path='/wishlist' element={<WishlistPage />} />
                   <Route path='/add-to-cart' element={<AddToCartPage />} />
                   <Route path='/shopping-cart' element={<ShoppingCartPage />} />
                   <Route path='/check-out' element={<CheckOutPage />} />

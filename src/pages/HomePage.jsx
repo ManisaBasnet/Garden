@@ -69,9 +69,9 @@ export default function App() {
 
   return (
 
-    <div className="font-sans relative">
+    <div className=" font-sans relative">
       {/* 🌿 Sliding Image Section */}
-      <div className="h-screen w-full relative overflow-hidden">
+      <div className="h-screen  w-full relative overflow-hidden">
         {slides.map((slide, index) => (
           <div
             key={index}
