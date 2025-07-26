@@ -120,7 +120,7 @@ const Register = () => {
                     <div className="bg-white shadow-xl rounded-lg p-8 border border-gray-200"> {/* Enhanced shadow and border */}
 
                         <h2 className="my-3 text-center text-4xl font-extrabold tracking-tight text-gray-900"> {/* Larger and bolder title */}
-                            Create an account 🚀
+                            Create an account 
                         </h2>
 
                         {/* register form */}
@@ -228,7 +228,7 @@ const Register = () => {
                                 Already have an account?
                                 <Link 
                                   to="/login" 
-                                  className="font-medium text-red-600 hover:text-red-700"
+                                  className="font-medium text-[#4F39F6] hover:text-[#4F39F6]"
                                 >
                                   Login now
                                 </Link>
