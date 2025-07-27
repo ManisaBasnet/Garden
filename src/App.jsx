@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 import HomePage from './pages/HomePage'
 import Layout from './layouts/Layout'
 // import ProductsPage from './pages/ProductsPage'
-import AddToCartPage from './pages/AddToCartPage'
+// import AddToCartPage from './pages/AddToCartPage'
 import CheckOutPage from './pages/CheckOutPage'
 import BlogPage from './pages/BlogPage'
 import AboutContactPage from './pages/AboutContactPage'
@@ -42,7 +42,7 @@ const App = () => {
                   <Route path="/product/:id" element={<ProductDetailPage/>} /> 
                   {/* Dynamic route for product details */}
                   <Route path='/wishlist' element={<WishlistPage />} />
-                  <Route path='/add-to-cart' element={<AddToCartPage />} />
+                  {/* <Route path='/add-to-cart' element={<AddToCartPage />} /> */}
                   <Route path='/shopping-cart' element={<ShoppingCartPage />} />
                   <Route path='/check-out' element={<CheckOutPage />} />
                   <Route path='/order-history' element={<OrderHIstoryPage />} />
