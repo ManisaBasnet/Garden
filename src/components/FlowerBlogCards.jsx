@@ -5,6 +5,7 @@ import Flower_1 from "../assets/Flower_1.avif";
 import Flower_2 from "../assets/Flower_2.avif";
 
 import Flower_3 from "../assets/Flower_3.avif";
+import { Link } from "react-router-dom";
 const flowerBlogs = [
   {
     id: 1,
@@ -34,9 +35,9 @@ const flowerBlogs = [
 
 export default function FlowerBlogCards() {
   return (
-    <div className="flex flex-col md:flex-row gap-6 px-4 py-8">
+    <div className="flex flex-col md:flex-row gap-6 px-25 py-8">
       {/* Blog Cards Section */}
-      <div className="flex flex-col gap-6 flex-1">
+      <div className=" flex flex-col gap-6 flex-1">
         {flowerBlogs.map((post) => (
           <div
             key={post.id}
@@ -55,9 +56,11 @@ export default function FlowerBlogCards() {
                 <p className="text-sm text-gray-400 mt-1">{post.date}</p>
                 <p className="text-gray-600 mt-2 text-sm">{post.description}</p>
               </div>
+              <Link to="/blog_details">
               <button className="mt-4 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md w-fit text-sm font-semibold">
                 Read More
               </button>
+              </Link>
             </div>
           </div>
         ))}
