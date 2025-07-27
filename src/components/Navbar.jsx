@@ -1,10 +1,11 @@
-"use client"
+
 
 import { useState } from "react"
-import { Menu, X, Leaf, ShoppingCart, User, UserPlus } from "lucide-react"
+import { Menu, X, Leaf, ShoppingCart, User, UserPlus, Search } from "lucide-react"
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [searchQuery, setSearchQuery] = useState("")
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen)
@@ -17,6 +18,12 @@ export default function Navbar() {
     { name: "Blog", href: "#blog" },
     { name: "Contact", href: "#contact" },
   ]
+
+  const handleSearch = (e) => {
+    e.preventDefault()
+    console.log("Search:", searchQuery)
+    // Handle the actual search logic here
+  }
 
   return (
     <nav className="bg-white shadow-lg sticky top-0 z-50">
@@ -31,7 +38,7 @@ export default function Navbar() {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-6">
             <div className="flex items-baseline space-x-6">
               {navItems.map((item) => (
                 <a
@@ -44,9 +51,20 @@ export default function Navbar() {
               ))}
             </div>
 
+            {/* Search Bar */}
+            <form onSubmit={handleSearch} className="relative">
+              <input
+                type="text"
+                placeholder="Search..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="px-4 py-2 pl-10 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-green-600"
+              />
+              <Search className="absolute left-2 top-2.5 w-4 h-4 text-gray-500" />
+            </form>
+
             {/* Shopping Cart and Auth Buttons */}
             <div className="flex items-center space-x-4">
-              {/* Shopping Cart */}
               <button className="relative p-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors duration-200">
                 <ShoppingCart className="w-6 h-6" />
                 <span className="absolute -top-1 -right-1 bg-green-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
@@ -54,13 +72,11 @@ export default function Navbar() {
                 </span>
               </button>
 
-              {/* Login Button */}
               <button className="flex items-center space-x-1 px-4 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors duration-200">
                 <User className="w-4 h-4" />
                 <span className="text-sm font-medium">Login</span>
               </button>
 
-              {/* Register Button */}
               <button className="flex items-center space-x-1 px-4 py-2 bg-green-600 text-white hover:bg-green-700 rounded-md transition-colors duration-200">
                 <UserPlus className="w-4 h-4" />
                 <span className="text-sm font-medium">Register</span>
@@ -72,14 +88,12 @@ export default function Navbar() {
           <div className="md:hidden">
             <button
               onClick={toggleMenu}
-              className="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-green-600 hover:bg-green-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-green-500"
-              aria-expanded="false"
+              className="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-green-600 hover:bg-green-50"
             >
-              <span className="sr-only">Open main menu</span>
               {isMenuOpen ? (
-                <X className="block h-6 w-6" aria-hidden="true" />
+                <X className="h-6 w-6" />
               ) : (
-                <Menu className="block h-6 w-6" aria-hidden="true" />
+                <Menu className="h-6 w-6" />
               )}
             </button>
           </div>
@@ -88,31 +102,43 @@ export default function Navbar() {
 
       {/* Mobile Navigation Menu */}
       <div className={`md:hidden ${isMenuOpen ? "block" : "hidden"}`}>
-        <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t border-gray-200">
+        <div className="px-4 pt-4 pb-6 space-y-3 bg-white border-t border-gray-200">
           {navItems.map((item) => (
             <a
               key={item.name}
               href={item.href}
-              className="text-gray-700 hover:text-green-600 block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200 hover:bg-green-50"
+              className="block text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-base font-medium hover:bg-green-50"
               onClick={() => setIsMenuOpen(false)}
             >
               {item.name}
             </a>
           ))}
 
-          {/* Mobile Cart and Auth */}
-          <div className="border-t border-gray-200 pt-3 mt-3">
-            <button className="flex items-center space-x-2 w-full text-left px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors duration-200">
+          {/* Search in Mobile */}
+          <form onSubmit={handleSearch} className="relative">
+            <input
+              type="text"
+              placeholder="Search..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full px-4 py-2 pl-10 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-green-600"
+            />
+            <Search className="absolute left-3 top-3 w-4 h-4 text-gray-500" />
+          </form>
+
+          {/* Cart & Auth for Mobile */}
+          <div className="pt-4 border-t border-gray-200 space-y-2">
+            <button className="flex items-center space-x-2 w-full px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md">
               <ShoppingCart className="w-5 h-5" />
               <span>Shopping Cart (3)</span>
             </button>
 
-            <button className="flex items-center space-x-2 w-full text-left px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors duration-200">
+            <button className="flex items-center space-x-2 w-full px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md">
               <User className="w-5 h-5" />
               <span>Login</span>
             </button>
 
-            <button className="flex items-center space-x-2 w-full text-left px-3 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors duration-200">
+            <button className="flex items-center space-x-2 w-full px-3 py-2 text-white bg-green-600 hover:bg-green-700 rounded-md">
               <UserPlus className="w-5 h-5" />
               <span>Register</span>
             </button>
