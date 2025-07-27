@@ -12,6 +12,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import NoPage from './pages/NoPage'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
+import BlogDetails from './components/BlogDetails'
 
 const App = () => {
   return (
@@ -27,6 +28,7 @@ const App = () => {
                   <Route path='/check-out' element={<CheckOutPage />} />
                   <Route path='/booked-products' element={<BookedProductPage />} />
                   <Route path='/blogs' element={<BlogPage />} />
+                  <Route path='/blog_details' element={<BlogDetails />} />
                   <Route path='/about-us' element={<AboutContactPage />} />
                   <Route  path='*' element={<NoPage />} />
                 </Route>  
