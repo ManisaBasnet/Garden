@@ -467,54 +467,184 @@
 // }
 
 
-import React, { useEffect, useContext } from 'react'; // Import useContext
-import { ShoppingCart as ShoppingCartIcon, ArrowRight, PackageX } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom'; // Import Link and useNavigate for navigation
-import CartItem from '../components/CartItem'; // Adjust path if necessary
+// import React, { useEffect, useContext } from 'react'; // Import useContext
+// import { ShoppingCart as ShoppingCartIcon, ArrowRight, PackageX } from 'lucide-react';
+// import { Link, useNavigate } from 'react-router-dom'; // Import Link and useNavigate for navigation
+// import CartItem from '../components/CartItem'; // Adjust path if necessary
 
-// Import your CartContext
+// // Import your CartContext
+// import { CartContext } from '../context/CartContext'; // Adjust path if necessary
+
+// export default function ShoppingCart() {
+//   // Consume the CartContext
+//   const {
+//     cartItems,        // The array of items currently in the cart
+//     cartTotal,        // The calculated subtotal of items in the cart (from context)
+//     totalItemsInCart, // Total quantity of all items (e.g., 2 shirts + 3 pants = 5 total items)
+//     decreaseQuantity, // Function to decrease an item's quantity
+//     addToCart,        // Function to increase an item's quantity (by adding 1)
+//     removeFromCart,   // Function to remove an item completely
+//     placeOrder        // Function to place the order and clear the cart
+//   } = useContext(CartContext);
+
+//   const navigate = useNavigate(); // For navigating after placing an order
+
+//   // --- Calculate Totals using context values ---
+//   // cartTotal from context is already the subtotal
+//   const subtotal = parseFloat(cartTotal); // Ensure it's a number for calculations
+//   const shippingCost = subtotal > 0 ? 5.00 : 0; // Example: free shipping over a certain amount, or fixed
+//   const total = subtotal + shippingCost;
+
+//   // --- Handlers for Cart Actions ---
+//   // These will now directly call the context functions
+//   const handleIncreaseQuantity = (item) => {
+//     addToCart(item, 1); // Add 1 more of the existing item
+//   };
+
+//   const handleDecreaseQuantity = (id) => {
+//     decreaseQuantity(id); // Decrease quantity of the item
+//   };
+
+//   const handleRemoveItem = (idToRemove) => {
+//     removeFromCart(idToRemove); // Remove item completely
+//   };
+
+//   const handleProceedToCheckout = () => {
+//     placeOrder(); // Call the global placeOrder function
+//     navigate('/order-history'); // Navigate to order history after placing order
+//   };
+
+//   // Optional: Scroll to top on component mount
+//   useEffect(() => {
+//     window.scrollTo(0, 0);
+//   }, []);
+
+//   return (
+//     <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-emerald-50 p-4 sm:p-6 lg:p-8 font-sans">
+//       <div className="max-w-6xl mx-auto bg-white rounded-xl shadow-2xl overflow-hidden">
+//         <h1 className="text-3xl md:text-4xl font-extrabold text-center text-green-800 py-8 md:py-10 border-b border-gray-200">
+//           Your Shopping Cart
+//         </h1>
+
+//         {cartItems.length === 0 ? (
+//           // --- Empty Cart State ---
+//           <div className="flex flex-col items-center justify-center py-20 px-4 text-center">
+//             <PackageX className="w-24 h-24 text-gray-400 mb-8" />
+//             <h2 className="text-2xl font-bold text-gray-700 mb-3">Your cart is empty!</h2>
+//             <p className="text-gray-500 mb-8 max-w-md">
+//               Looks like you haven't added anything to your cart yet. Start exploring our beautiful plants and products!
+//             </p>
+//             <Link
+//               to="/products" // Link to your products page
+//               className="inline-flex items-center px-8 py-4 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 transition-colors duration-300 transform hover:scale-105"
+//             >
+//               Start Shopping <ArrowRight className="w-5 h-5 ml-2" />
+//             </Link>
+//           </div>
+//         ) : (
+//           // --- Cart Items and Summary ---
+//           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 p-6 md:p-8">
+//             {/* Cart Items List */}
+//             <div className="lg:col-span-2 bg-white p-4 sm:p-6 rounded-lg border border-gray-200 shadow-sm">
+//               <h2 className="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+//                 <ShoppingCartIcon className="w-6 h-6 mr-3 text-emerald-600" /> Items ({totalItemsInCart}) {/* Display total quantity */}
+//               </h2>
+//               <div className="space-y-6">
+//                 {cartItems.map(item => (
+//                   <CartItem
+//                     key={item.id}
+//                     item={item}
+//                     // Pass context functions directly
+//                     onIncreaseQuantity={() => handleIncreaseQuantity(item)} // Pass the whole item for addToCart
+//                     onDecreaseQuantity={() => handleDecreaseQuantity(item.id)}
+//                     onRemoveItem={() => handleRemoveItem(item.id)}
+//                   />
+//                 ))}
+//               </div>
+//             </div>
+
+//             {/* Order Summary */}
+//             <div className="lg:col-span-1 bg-white p-4 sm:p-6 rounded-lg border border-gray-200 shadow-sm flex flex-col justify-between">
+//               <div>
+//                 <h2 className="text-2xl font-bold text-gray-800 mb-6">Order Summary</h2>
+//                 <div className="space-y-3 mb-6">
+//                   <div className="flex justify-between text-gray-700 text-lg">
+//                     <span>Subtotal:</span>
+//                     <span>Rs. {subtotal.toFixed(2)}</span>
+//                   </div>
+//                   <div className="flex justify-between text-gray-700 text-lg">
+//                     <span>Shipping:</span>
+//                     <span>Rs. {shippingCost.toFixed(2)}</span>
+//                   </div>
+//                   <div className="flex justify-between font-bold text-2xl text-green-800 border-t-2 border-gray-200 pt-4 mt-4">
+//                     <span>Total:</span>
+//                     <span>Rs. {total.toFixed(2)}</span>
+//                   </div>
+//                 </div>
+//               </div>
+
+//               <button
+//                 onClick={handleProceedToCheckout} // Call the checkout handler
+//                 className="inline-flex items-center justify-center w-full px-8 py-4 bg-green-600 text-white font-bold rounded-lg shadow-md hover:bg-green-700 transition-colors duration-300 transform hover:scale-105 text-lg"
+//               >
+//                 Proceed to Checkout <ArrowRight className="w-5 h-5 ml-2" />
+//               </button>
+//             </div>
+//           </div>
+//         )}
+//       </div>
+//     </div>
+//   );
+// }
+
+import React, { useEffect, useContext } from 'react';
+import { ShoppingCart as ShoppingCartIcon, ArrowRight, PackageX } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import CartItem from '../components/CartItem';
+
 import { CartContext } from '../context/CartContext'; // Adjust path if necessary
 
 export default function ShoppingCart() {
-  // Consume the CartContext
   const {
-    cartItems,        // The array of items currently in the cart
-    cartTotal,        // The calculated subtotal of items in the cart (from context)
-    totalItemsInCart, // Total quantity of all items (e.g., 2 shirts + 3 pants = 5 total items)
-    decreaseQuantity, // Function to decrease an item's quantity
-    addToCart,        // Function to increase an item's quantity (by adding 1)
-    removeFromCart,   // Function to remove an item completely
-    placeOrder        // Function to place the order and clear the cart
+    cartItems,
+    cartTotal,
+    totalItemsInCart,
+    decreaseQuantity,
+    addToCart,
+    removeFromCart,
+    // placeOrder // We will NOT call placeOrder directly from here
   } = useContext(CartContext);
 
-  const navigate = useNavigate(); // For navigating after placing an order
+  const navigate = useNavigate();
 
-  // --- Calculate Totals using context values ---
-  // cartTotal from context is already the subtotal
-  const subtotal = parseFloat(cartTotal); // Ensure it's a number for calculations
-  const shippingCost = subtotal > 0 ? 5.00 : 0; // Example: free shipping over a certain amount, or fixed
+  const subtotal = parseFloat(cartTotal);
+  // Example shipping cost calculation, consistent with Checkout page for now
+  // Consider moving shippingCost calculation logic to CartContext if it's dynamic based on cart contents
+  const shippingCost = 150.00; // Keep consistent with Checkout component for now
   const total = subtotal + shippingCost;
 
-  // --- Handlers for Cart Actions ---
-  // These will now directly call the context functions
   const handleIncreaseQuantity = (item) => {
-    addToCart(item, 1); // Add 1 more of the existing item
+    addToCart(item, 1);
   };
 
   const handleDecreaseQuantity = (id) => {
-    decreaseQuantity(id); // Decrease quantity of the item
+    decreaseQuantity(id);
   };
 
   const handleRemoveItem = (idToRemove) => {
-    removeFromCart(idToRemove); // Remove item completely
+    removeFromCart(idToRemove);
   };
 
+  // --- FIX: Corrected handleProceedToCheckout function ---
   const handleProceedToCheckout = () => {
-    placeOrder(); // Call the global placeOrder function
-    navigate('/order-history'); // Navigate to order history after placing order
+    if (cartItems.length === 0) {
+      // Optional: Add a toast notification if the cart is empty
+      // toast.error("Your cart is empty. Add items before checking out!");
+      return; // Do nothing if cart is empty
+    }
+    navigate('/check-out'); // Navigate to the Checkout page
   };
 
-  // Optional: Scroll to top on component mount
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -527,7 +657,6 @@ export default function ShoppingCart() {
         </h1>
 
         {cartItems.length === 0 ? (
-          // --- Empty Cart State ---
           <div className="flex flex-col items-center justify-center py-20 px-4 text-center">
             <PackageX className="w-24 h-24 text-gray-400 mb-8" />
             <h2 className="text-2xl font-bold text-gray-700 mb-3">Your cart is empty!</h2>
@@ -535,27 +664,24 @@ export default function ShoppingCart() {
               Looks like you haven't added anything to your cart yet. Start exploring our beautiful plants and products!
             </p>
             <Link
-              to="/products" // Link to your products page
+              to="/products"
               className="inline-flex items-center px-8 py-4 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 transition-colors duration-300 transform hover:scale-105"
             >
               Start Shopping <ArrowRight className="w-5 h-5 ml-2" />
             </Link>
           </div>
         ) : (
-          // --- Cart Items and Summary ---
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 p-6 md:p-8">
-            {/* Cart Items List */}
             <div className="lg:col-span-2 bg-white p-4 sm:p-6 rounded-lg border border-gray-200 shadow-sm">
               <h2 className="text-2xl font-bold text-gray-800 mb-6 flex items-center">
-                <ShoppingCartIcon className="w-6 h-6 mr-3 text-emerald-600" /> Items ({totalItemsInCart}) {/* Display total quantity */}
+                <ShoppingCartIcon className="w-6 h-6 mr-3 text-emerald-600" /> Items ({totalItemsInCart})
               </h2>
               <div className="space-y-6">
                 {cartItems.map(item => (
                   <CartItem
                     key={item.id}
                     item={item}
-                    // Pass context functions directly
-                    onIncreaseQuantity={() => handleIncreaseQuantity(item)} // Pass the whole item for addToCart
+                    onIncreaseQuantity={() => handleIncreaseQuantity(item)}
                     onDecreaseQuantity={() => handleDecreaseQuantity(item.id)}
                     onRemoveItem={() => handleRemoveItem(item.id)}
                   />
@@ -563,7 +689,6 @@ export default function ShoppingCart() {
               </div>
             </div>
 
-            {/* Order Summary */}
             <div className="lg:col-span-1 bg-white p-4 sm:p-6 rounded-lg border border-gray-200 shadow-sm flex flex-col justify-between">
               <div>
                 <h2 className="text-2xl font-bold text-gray-800 mb-6">Order Summary</h2>
@@ -584,8 +709,14 @@ export default function ShoppingCart() {
               </div>
 
               <button
-                onClick={handleProceedToCheckout} // Call the checkout handler
-                className="inline-flex items-center justify-center w-full px-8 py-4 bg-green-600 text-white font-bold rounded-lg shadow-md hover:bg-green-700 transition-colors duration-300 transform hover:scale-105 text-lg"
+                onClick={handleProceedToCheckout}
+                // Disable if cart is empty, for better UX
+                disabled={cartItems.length === 0}
+                className={`inline-flex items-center justify-center w-full px-8 py-4 font-bold rounded-lg shadow-md transition-colors duration-300 transform text-lg
+                ${cartItems.length === 0
+                  ? 'bg-gray-300 text-gray-600 cursor-not-allowed'
+                  : 'bg-green-600 text-white hover:bg-green-700 hover:scale-105'
+                }`}
               >
                 Proceed to Checkout <ArrowRight className="w-5 h-5 ml-2" />
               </button>
