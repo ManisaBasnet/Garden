@@ -712,7 +712,7 @@ export default function ShoppingCart() {
                 onClick={handleProceedToCheckout}
                 // Disable if cart is empty, for better UX
                 disabled={cartItems.length === 0}
-                className={`inline-flex items-center justify-center w-full px-8 py-4 font-bold rounded-lg shadow-md transition-colors duration-300 transform text-lg
+                className={`inline-flex items-center justify-center w-full px-8 py-4 font-bold rounded-lg shadow-md transition-colors duration-300 transform text-lg cursor-pointer
                 ${cartItems.length === 0
                   ? 'bg-gray-300 text-gray-600 cursor-not-allowed'
                   : 'bg-green-600 text-white hover:bg-green-700 hover:scale-105'

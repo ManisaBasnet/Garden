@@ -436,6 +436,7 @@
 import React, { useState, useContext } from 'react';
 import { MapPin, CreditCard, ShoppingCart, CheckCircle, Loader2, XCircle } from 'lucide-react';
 import { CartContext } from '../context/CartContext'; 
+import { Link } from 'react-router-dom';
 
 export default function Checkout() {
   // --- State for Form Data ---
@@ -578,18 +579,18 @@ export default function Checkout() {
             Thank you for your purchase. Your order <span className="font-semibold">#{Math.floor(Math.random() * 1000000)}</span> has been confirmed and will be processed shortly.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <a
-              href="/order-history"
+            <Link
+              to="/order-history"
               className="px-6 py-3 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 transition-colors duration-300"
             >
               View Order History
-            </a>
-            <a
-              href="/products"
+            </Link>
+            <Link
+              to="/products"
               className="px-6 py-3 border border-gray-300 text-gray-700 font-semibold rounded-lg shadow-md hover:bg-gray-100 transition-colors duration-300"
             >
               Continue Shopping
-            </a>
+            </Link>
           </div>
         </div>
       </div>

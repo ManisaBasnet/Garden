@@ -55,8 +55,6 @@ const App = () => {
                   <Route path='/blog/:id' element={<BlogDetailPage />} />
                   {/* <Route path='/blog_details' element={<BlogDetails />} /> */}
 
-                  
-
                   <Route path='/about-us' element={<AboutContactPage />} />
                   <Route path='/contact-us' element={<ContactPage />} />
                   <Route  path='*' element={<NoPage />} />
