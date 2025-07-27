@@ -19,6 +19,7 @@ import WishlistPage from './pages/WishlistPage'
 import ProductPage from './pages/ProductPage'
 import ProductDetailPage from './pages/ProductDetailPage'
 import ContactPage from './pages/ContactPage'
+import BlogDetailPage from './pages/BlogDetailPage'
 
 
 const App = () => {
@@ -49,7 +50,8 @@ const App = () => {
                   <Route path='/check-out' element={<CheckOutPage />} />
                   <Route path='/order-history' element={<OrderHIstoryPage />} />
                   <Route path='/blogs' element={<BlogPage />} />
-                  <Route path='/blog_details' element={<BlogDetails />} />
+                  <Route path='/blog/:id' element={<BlogDetailPage />} />
+                  {/* <Route path='/blog_details' element={<BlogDetails />} /> */}
                   <Route path='/about-us' element={<AboutContactPage />} />
                   <Route path='/contact-us' element={<ContactPage />} />
                   <Route  path='*' element={<NoPage />} />
