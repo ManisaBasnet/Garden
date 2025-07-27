@@ -140,94 +140,149 @@
 // export default OrderHistory
 
 
-// OrderHistory.jsx
-import React, { useState, useEffect } from 'react';
-import { History, Package, Clock, CheckCircle, XCircle } from 'lucide-react'; // Icons for status and empty state
-import OrderItem from './OrderItem'; // Import the sub-component
+// // OrderHistory.jsx
+// import React, { useState, useEffect } from 'react';
+// import { History, Package, Clock, CheckCircle, XCircle } from 'lucide-react'; // Icons for status and empty state
+// import OrderItem from './OrderItem'; // Import the sub-component
+
+// export default function OrderHistory() {
+//   const [orders, setOrders] = useState([]);
+//   const [loading, setLoading] = useState(true);
+//   const [error, setError] = useState(null);
+
+//   // Simulate fetching order data from an API
+//   useEffect(() => {
+//     const fetchOrders = async () => {
+//       try {
+//         setLoading(true);
+//         // Simulate API call delay
+//         await new Promise(resolve => setTimeout(resolve, 1000));
+
+//         // Mock data for demonstration
+//         const mockOrderData = [
+//           {
+//             id: 'ORD001',
+//             date: '2023-07-20',
+//             status: 'Delivered',
+//             total: 1550.00,
+//             items: [
+//               { id: 'prod1', name: 'Peace Lily', quantity: 1, price: 1200.00, imageUrl: 'https://images.unsplash.com/photo-1594738520037-88f1ac55543d?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
+//               { id: 'prod2', name: 'Small Ceramic Pot', quantity: 1, price: 350.00, imageUrl: 'https://images.unsplash.com/photo-1596700877544-672506e7683e?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
+//             ],
+//           },
+//           {
+//             id: 'ORD002',
+//             date: '2023-07-15',
+//             status: 'Processing',
+//             total: 950.00,
+//             items: [
+//               { id: 'prod3', name: 'Snake Plant', quantity: 1, price: 950.00, imageUrl: 'https://images.unsplash.com/photo-1616782299775-812030f2ee85?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
+//             ],
+//           },
+//           {
+//             id: 'ORD003',
+//             date: '2023-07-10',
+//             status: 'Cancelled',
+//             total: 2500.00,
+//             items: [
+//               { id: 'prod4', name: 'Monstera Deliciosa', quantity: 1, price: 2500.00, imageUrl: 'https://images.unsplash.com/photo-1620023023075-87d853e5b321?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
+//             ],
+//           },
+//           {
+//             id: 'ORD004',
+//             date: '2023-07-05',
+//             status: 'Delivered',
+//             total: 3200.00,
+//             items: [
+//               { id: 'prod5', name: 'Fiddle Leaf Fig', quantity: 1, price: 3200.00, imageUrl: 'https://images.unsplash.com/photo-1590409074747-062e49c719e7?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
+//             ],
+//           },
+//         ];
+//         setOrders(mockOrderData);
+//       } catch (err) {
+//         setError('Failed to load order history. Please try again.');
+//         console.error('Error fetching orders:', err);
+//       } finally {
+//         setLoading(false);
+//       }
+//     };
+
+//     fetchOrders();
+//   }, []);
+
+//   if (loading) {
+//     return (
+//       <div className="flex flex-col items-center justify-center min-h-[60vh] py-16 px-4">
+//         <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-green-500 mb-4"></div>
+//         <p className="text-xl text-gray-600 font-semibold">Loading your order history...</p>
+//       </div>
+//     );
+//   }
+
+//   if (error) {
+//     return (
+//       <div className="flex flex-col items-center justify-center min-h-[60vh] py-16 px-4 bg-red-50 rounded-lg shadow-inner text-red-700">
+//         <XCircle className="w-16 h-16 mb-6" />
+//         <p className="text-xl font-semibold mb-3">Oops! Something went wrong.</p>
+//         <p className="text-center max-w-md">{error}</p>
+//       </div>
+//     );
+//   }
+
+//   return (
+//     <div className="container mx-auto px-4 py-8 md:py-12 font-sans">
+//       <h2 className="text-3xl md:text-4xl font-bold text-center text-green-800 mb-8 md:mb-12">
+//         Your Order History
+//       </h2>
+
+//       {orders.length > 0 ? (
+//         <div className="grid grid-cols-1 gap-6">
+//           {orders.map((order) => (
+//             <OrderItem key={order.id} order={order} />
+//           ))}
+//         </div>
+//       ) : (
+//         <div className="flex flex-col items-center justify-center py-16 px-4 bg-gray-50 rounded-lg shadow-inner">
+//           <History className="w-16 h-16 text-gray-400 mb-6" />
+//           <p className="text-xl text-gray-600 font-semibold mb-3">
+//             No orders found.
+//           </p>
+//           <p className="text-gray-500 text-center max-w-md">
+//             It looks like you haven't placed any orders yet. Start exploring our products!
+//           </p>
+//           <a
+//             href="/products" // Link to your products page
+//             className="mt-6 px-6 py-3 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 transition-colors duration-300"
+//           >
+//             Explore Products
+//           </a>
+//         </div>
+//       )}
+//     </div>
+//   );
+// }
+
+
+import React, { useEffect, useContext } from 'react'; // Import useContext
+import { History, Package, Clock, CheckCircle, XCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import OrderItem from '../components/OrderItem'; // Adjust path if necessary
+
+// Import your CartContext
+import { CartContext } from '../context/CartContext'; // Adjust path if necessary
 
 export default function OrderHistory() {
-  const [orders, setOrders] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  // Consume the CartContext to get the orderHistory
+  const { orderHistory } = useContext(CartContext);
 
-  // Simulate fetching order data from an API
+  // Optional: Scroll to top on component mount (still useful)
   useEffect(() => {
-    const fetchOrders = async () => {
-      try {
-        setLoading(true);
-        // Simulate API call delay
-        await new Promise(resolve => setTimeout(resolve, 1000));
-
-        // Mock data for demonstration
-        const mockOrderData = [
-          {
-            id: 'ORD001',
-            date: '2023-07-20',
-            status: 'Delivered',
-            total: 1550.00,
-            items: [
-              { id: 'prod1', name: 'Peace Lily', quantity: 1, price: 1200.00, imageUrl: 'https://images.unsplash.com/photo-1594738520037-88f1ac55543d?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
-              { id: 'prod2', name: 'Small Ceramic Pot', quantity: 1, price: 350.00, imageUrl: 'https://images.unsplash.com/photo-1596700877544-672506e7683e?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
-            ],
-          },
-          {
-            id: 'ORD002',
-            date: '2023-07-15',
-            status: 'Processing',
-            total: 950.00,
-            items: [
-              { id: 'prod3', name: 'Snake Plant', quantity: 1, price: 950.00, imageUrl: 'https://images.unsplash.com/photo-1616782299775-812030f2ee85?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
-            ],
-          },
-          {
-            id: 'ORD003',
-            date: '2023-07-10',
-            status: 'Cancelled',
-            total: 2500.00,
-            items: [
-              { id: 'prod4', name: 'Monstera Deliciosa', quantity: 1, price: 2500.00, imageUrl: 'https://images.unsplash.com/photo-1620023023075-87d853e5b321?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
-            ],
-          },
-          {
-            id: 'ORD004',
-            date: '2023-07-05',
-            status: 'Delivered',
-            total: 3200.00,
-            items: [
-              { id: 'prod5', name: 'Fiddle Leaf Fig', quantity: 1, price: 3200.00, imageUrl: 'https://images.unsplash.com/photo-1590409074747-062e49c719e7?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
-            ],
-          },
-        ];
-        setOrders(mockOrderData);
-      } catch (err) {
-        setError('Failed to load order history. Please try again.');
-        console.error('Error fetching orders:', err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchOrders();
+    window.scrollTo(0, 0);
   }, []);
 
-  if (loading) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] py-16 px-4">
-        <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-green-500 mb-4"></div>
-        <p className="text-xl text-gray-600 font-semibold">Loading your order history...</p>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] py-16 px-4 bg-red-50 rounded-lg shadow-inner text-red-700">
-        <XCircle className="w-16 h-16 mb-6" />
-        <p className="text-xl font-semibold mb-3">Oops! Something went wrong.</p>
-        <p className="text-center max-w-md">{error}</p>
-      </div>
-    );
-  }
+  // Since orderHistory comes directly from context, we don't need
+  // local loading/error states for fetching it here.
+  // Any initial data loading would be handled by CartProvider.
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12 font-sans">
@@ -235,13 +290,15 @@ export default function OrderHistory() {
         Your Order History
       </h2>
 
-      {orders.length > 0 ? (
+      {orderHistory.length > 0 ? (
         <div className="grid grid-cols-1 gap-6">
-          {orders.map((order) => (
+          {/* Map over the orderHistory from CartContext */}
+          {orderHistory.map((order) => (
             <OrderItem key={order.id} order={order} />
           ))}
         </div>
       ) : (
+        // --- Empty Order History State ---
         <div className="flex flex-col items-center justify-center py-16 px-4 bg-gray-50 rounded-lg shadow-inner">
           <History className="w-16 h-16 text-gray-400 mb-6" />
           <p className="text-xl text-gray-600 font-semibold mb-3">
@@ -250,12 +307,12 @@ export default function OrderHistory() {
           <p className="text-gray-500 text-center max-w-md">
             It looks like you haven't placed any orders yet. Start exploring our products!
           </p>
-          <a
-            href="/products" // Link to your products page
+          <Link // Using Link for internal navigation
+            to="/products"
             className="mt-6 px-6 py-3 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 transition-colors duration-300"
           >
             Explore Products
-          </a>
+          </Link>
         </div>
       )}
     </div>
