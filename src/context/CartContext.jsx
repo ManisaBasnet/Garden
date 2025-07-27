@@ -231,7 +231,7 @@
 
 import { createContext, useState, useEffect } from "react";
 import { toast } from "react-toastify";
-import { products as allProductsData } from "../data/product";
+import { allProducts as allProductsData } from "../data/ProductsPage/product.js";
 
 // creating the 'CartContext'
 export const CartContext = createContext({

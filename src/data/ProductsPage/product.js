@@ -301,7 +301,7 @@
 // export default allProducts
 
 
-const allProducts = [
+export const  allProducts = [
   // PLANTS
   {
     id: 1,
@@ -669,4 +669,4 @@ const allProducts = [
   }
 ]
 
-export default allProducts
+// export default allProducts

@@ -270,7 +270,7 @@ import React, { useState } from "react";
 import HeroSlider from "../components/home-page/HeroSlider";
 import WhyChooseSection from "../components/home-page/WhyChooseSection";
 // import PopularEssentialsSection from "../components/home-page/PopularEssentialsSection";
-import allProducts from "../data/ProductsPage/product.js";
+import {allProducts} from "../data/ProductsPage/product.js";
 // Import data
 import { slidesData } from "../components/home-page/data";
 import TopProductsSection from "../components/product-page/TopProductsSection";
