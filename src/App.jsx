@@ -17,6 +17,7 @@ import OrderHIstoryPage from './pages/OrderHIstoryPage'
 import WishlistPage from './pages/WishlistPage'
 import ProductPage from './pages/ProductPage'
 import ProductDetailPage from './pages/ProductDetailPage'
+import ContactPage from './pages/ContactPage'
 
 const App = () => {
 
@@ -47,6 +48,7 @@ const App = () => {
                   <Route path='/order-history' element={<OrderHIstoryPage />} />
                   <Route path='/blogs' element={<BlogPage />} />
                   <Route path='/about-us' element={<AboutContactPage />} />
+                  <Route path='/contact-us' element={<ContactPage />} />
                   <Route  path='*' element={<NoPage />} />
                 </Route>  
               </Routes>

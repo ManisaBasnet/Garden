@@ -306,28 +306,8 @@ export default function Home() {
         {/* ✅ Why Choose GreenHaven Section */}
         <WhyChooseSection />
 
-        {/* 🌱 Popular Garden Essentials Section */}
-        {/* <PopularEssentialsSection /> */}
-
-         <div className="max-w-7xl mx-auto px-6 py-12">
-          <TopProductsSection 
-                allProducts={allProducts}
-                onWishlist={handleWishlist}
-                wishlist={wishlist}  
-          /> 
-
-           {/* Button to More Products */}
-      <div className="mt-12">
-        <Link to="/products"> {/* Use Link for proper routing */}
-          <button className="bg-[#45a837] hover:bg-green-700 text-white font-semibold px-8 py-3 rounded-full transition text-lg cursor-pointer">
-            See More Products →
-          </button>
-        </Link>
-      </div>
-
-        
-
-         </div>
+       
+         
       
       </div>
     </div>
