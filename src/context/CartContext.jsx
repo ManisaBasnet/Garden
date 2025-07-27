@@ -1,136 +1,465 @@
-import { createContext, useState } from "react";
-import { products } from "../data/product";
-import { toast } from "react-toastify";
+// import { createContext, useState, useEffect } from "react";
+// import { toast } from "react-toastify";
+// import { products as allProductsData } from "../data/product"; // Renamed to avoid conflict
 
+// // creating the 'CartContext'
+// export const CartContext = createContext({
+//   products: [],
+//   cartItems: [],
+//   wishlist: [], // New: Wishlist array
+//   orderHistory: [],
+//   cartItemCount: 0,
+//   totalItemsInCart: 0,
+//   cartTotal: 0,
+//   placeOrder: () => {},
+//   addToCart: () => {},
+//   removeFromCart: () => {},
+//   decreaseQuantity: () => {},
+//   toggleWishlist: () => {}, // New: Function to add/remove from wishlist
+//   isProductInWishlist: () => false, // New: Helper to check wishlist status
+//   getProductById: () => null,
+// });
+
+// // creating provider
+// export const ContextProvider = (props) => {
+//   // --- Cart State & Logic ---
+//   const [cartItems, setCartItems] = useState([]);
+
+//   // Memoized total items count for performance (total quantity of all items)
+//   const totalItemsInCart = cartItems.reduce((total, item) => total + item.quantity, 0);
+
+//   // Memoized cart total for performance
+//   const cartTotal = cartItems.reduce((total, item) => total + item.price * item.quantity, 0).toFixed(2);
+
+//   // Helper function to get a product by its ID from the main products list
+//   const getProductById = (id) => {
+//     return allProductsData.find((product) => product.id === id);
+//   };
+
+//   const addToCart = (productToAdd) => {
+//     setCartItems((prevItems) => {
+//       const existingItem = prevItems.find((item) => item.id === productToAdd.id);
+
+//       if (existingItem) {
+//         const updatedCart = prevItems.map((item) =>
+//           item.id === productToAdd.id ? { ...item, quantity: item.quantity + 1 } : item
+//         );
+//         toast.info(`Increased quantity of ${productToAdd.name} in cart!`, {
+//           position: "top-center",
+//           autoClose: 1000,
+//           hideProgressBar: false,
+//           closeOnClick: true,
+//           pauseOnHover: true,
+//           draggable: true,
+//           progress: undefined,
+//           theme: "dark",
+//         });
+//         return updatedCart;
+//       } else {
+//         toast.success(`${productToAdd.name} added to cart! 🎉`, {
+//           position: "top-center",
+//           autoClose: 1000,
+//           hideProgressBar: false,
+//           closeOnClick: true,
+//           pauseOnHover: true,
+//           draggable: true,
+//           progress: undefined,
+//           theme: "dark",
+//         });
+//         return [...prevItems, { ...productToAdd, quantity: 1 }];
+//       }
+//     });
+//   };
+
+//   const decreaseQuantity = (productId) => {
+//     setCartItems((prevItems) => {
+//       const existingItem = prevItems.find((item) => item.id === productId);
+
+//       if (existingItem && existingItem.quantity > 1) {
+//         const updatedCart = prevItems.map((item) =>
+//           item.id === productId ? { ...item, quantity: item.quantity - 1 } : item
+//         );
+//         toast.info(`Decreased quantity of ${existingItem.name}.`, {
+//           position: "top-center",
+//           autoClose: 1000,
+//           hideProgressBar: false,
+//           closeOnClick: true,
+//           pauseOnHover: true,
+//           draggable: true,
+//           progress: undefined,
+//           theme: "dark",
+//         });
+//         return updatedCart;
+//       } else if (existingItem && existingItem.quantity === 1) {
+//         toast.info(`Removed ${existingItem.name} from cart.`, {
+//           position: "top-center",
+//           autoClose: 1000,
+//           hideProgressBar: false,
+//           closeOnClick: true,
+//           pauseOnHover: true,
+//           draggable: true,
+//           progress: undefined,
+//           theme: "dark",
+//         });
+//         return prevItems.filter((item) => item.id !== productId);
+//       }
+//       return prevItems;
+//     });
+//   };
+
+//   const removeFromCart = (productId) => {
+//     const itemToRemove = cartItems.find(item => item.id === productId);
+//     setCartItems((prevItems) => prevItems.filter((item) => item.id !== productId));
+//     if (itemToRemove) {
+//       toast.success(`${itemToRemove.name} removed from cart!`, {
+//         position: "top-center",
+//         autoClose: 1000,
+//         hideProgressBar: false,
+//         closeOnClick: true,
+//         pauseOnHover: true,
+//         draggable: true,
+//         progress: undefined,
+//         theme: "dark",
+//       });
+//     }
+//   };
+
+//   // --- Order History State & Logic ---
+//   const [orderHistory, setOrderHistory] = useState([]);
+
+//   const placeOrder = () => {
+//     if (cartItems.length === 0) {
+//       toast.error(`Your cart is empty. Add items before checking out!`, {
+//         position: "top-center",
+//         autoClose: 1000,
+//         hideProgressBar: false,
+//         closeOnClick: true,
+//         pauseOnHover: true,
+//         draggable: true,
+//         progress: undefined,
+//         theme: "dark",
+//       });
+//       return;
+//     }
+
+//     const newOrder = {
+//       id: Date.now(),
+//       date: new Date().toLocaleString(),
+//       items: [...cartItems],
+//       totalAmount: cartTotal,
+//     };
+
+//     setOrderHistory((prevOrders) => [...prevOrders, newOrder]);
+//     setCartItems([]); // clearing the cart after placing the order
+
+//     toast.success(`Order placed successfully! 🎉 Check your order history!`, {
+//       position: "top-center",
+//       autoClose: 1000,
+//       hideProgressBar: false,
+//       closeOnClick: true,
+//       pauseOnHover: true,
+//       draggable: true,
+//       progress: undefined,
+//       theme: "dark",
+//     });
+//   };
+
+//   // --- Wishlist State & Logic ---
+//   // Using an array of product IDs for wishlist for efficiency
+//   const [wishlist, setWishlist] = useState([]);
+
+//   // Function to add or remove an item from the wishlist
+//   const toggleWishlist = (productId) => {
+//     setWishlist((prevWishlist) => {
+//       if (prevWishlist.includes(productId)) {
+//         // Item is in wishlist, remove it
+//         toast.info(`Removed from wishlist.`, {
+//           position: "top-center",
+//           autoClose: 800,
+//           hideProgressBar: false,
+//           closeOnClick: true,
+//           pauseOnHover: true,
+//           draggable: true,
+//           progress: undefined,
+//           theme: "dark",
+//         });
+//         return prevWishlist.filter((id) => id !== productId);
+//       } else {
+//         // Item is not in wishlist, add it
+//         toast.success(`Added to wishlist! ❤️`, {
+//           position: "top-center",
+//           autoClose: 800,
+//           hideProgressBar: false,
+//           closeOnClick: true,
+//           pauseOnHover: true,
+//           draggable: true,
+//           progress: undefined,
+//           theme: "dark",
+//         });
+//         return [...prevWishlist, productId];
+//       }
+//     });
+//   };
+
+//   // Helper to check if a product is in the wishlist
+//   const isProductInWishlist = (productId) => {
+//     return wishlist.includes(productId);
+//   };
+
+//   // --- Context Value ---
+//   const contextValue = {
+//     products: allProductsData, // Our full list of all available products
+//     cartItems,
+//     wishlist, // Provide wishlist state
+//     orderHistory,
+//     cartItemCount: cartItems.length, // Number of unique items in cart
+//     totalItemsInCart, // Total quantity of all items (sum of quantities)
+//     cartTotal,
+//     placeOrder,
+//     addToCart,
+//     removeFromCart,
+//     decreaseQuantity,
+//     toggleWishlist, // Provide toggleWishlist function
+//     isProductInWishlist, // Provide isProductInWishlist helper
+//     getProductById,
+//   };
+
+//   return <CartContext.Provider value={contextValue}>{props.children}</CartContext.Provider>;
+// };
+
+
+
+import { createContext, useState, useEffect } from "react";
+import { toast } from "react-toastify";
+import { allProducts as allProductsData } from "../data/ProductsPage/product.js";
 
 // creating the 'CartContext'
-export const CartContext = createContext(
-    {
-        products: [], //This will now hold our static product list
-        cartItems: [], // This will hold items added to the cart
-        orderHistory: [], // this will hold order history
-        placeOrder: ()=>{}, // this is a placeholder function
-        addToCart: ()=>{}, // A placeholder function
-        removeFromCart: ()=>{} // A placeholder function
-    }
-); // default value empty 'array'
-
-
+export const CartContext = createContext({
+  products: [],
+  cartItems: [],
+  wishlist: [],
+  orderHistory: [],
+  cartItemCount: 0,
+  totalItemsInCart: 0,
+  cartTotal: 0,
+  placeOrder: () => {},
+  addToCart: () => {}, // Updated signature implicitly
+  removeFromCart: () => {},
+  decreaseQuantity: () => {},
+  toggleWishlist: () => {},
+  isProductInWishlist: () => false,
+  getProductById: () => null,
+});
 
 // creating provider
+export const ContextProvider = (props) => {
+  // --- Cart State & Logic ---
+  const [cartItems, setCartItems] = useState([]);
 
-export const ContextProvider = (props)=> {
-    // State to hold items in the shopping cart
-    const [cartItems, setCartItems] = useState([]);
+  // Memoized total items count for performance (total quantity of all items)
+  const totalItemsInCart = cartItems.reduce((total, item) => total + item.quantity, 0);
 
-    // creating the state to store orderHistory state
-    const [orderHistory, setOrderHistory] = useState([]);
+  // Memoized cart total for performance
+  const cartTotal = cartItems.reduce((total, item) => total + item.price * item.quantity, 0).toFixed(2);
 
-    // placeOrder function 
-    const placeOrder = () =>{
-        // client-side validation
-        if (cartItems.length === 0) {
-            // toast.error("Your cart is empty. Add items before checking out!");
-            toast.error(`Your cart is empty. Add items before checking out!`, { // dynamic essage
-                 position: "top-center",
-                 autoClose: 1000,  // shorter autoclose for immediate feedback
-                 hideProgressBar: false,
-                 closeOnClick: true, // allowing closing on click
-                 pauseOnHover: true,
-                 draggable: true,
-                 progress: undefined,
-                 theme: "dark",  
-            });  // correctly closing the toast
-            return; // exit the function placeOrder
-        }
+  // Helper function to get a product by its ID from the main products list
+  const getProductById = (id) => {
+    return allProductsData.find((product) => product.id === id);
+  };
 
-        // if not emtpy 
-        const newOrder = {
-            id: Date.now(), // Simple unique id (timestamps) 
-            date: new Date().toLocaleString(), // current <date />
-            items: [...cartItems], // copy of the current cart items
-            totalAmount: cartItems.reduce((total, item)=> total + item.price * item.quantity,0 ).toFixed(2),    
-        }
+  // --- UPDATED addToCart FUNCTION ---
+  const addToCart = (productToAdd, quantityToAdd = 1) => { // Added quantityToAdd parameter with default
+    setCartItems((prevItems) => {
+      const existingItem = prevItems.find((item) => item.id === productToAdd.id);
 
-        // now set the new order in the orderhistory using setOrderHistory 
-        setOrderHistory((prevOrders)=> [...prevOrders, newOrder]); // Add to order history
-        setCartItems([]); // clearing the cart after placing the order
-        // toast.success("Order placed successfully!🎉"); // user feedback
-        toast.success(`Order placed successfully!🎉 Check in order history!`, { // dynamic essage
-                 position: "top-center",
-                 autoClose: 1000,  // shorter autoclose for immediate feedback
-                 hideProgressBar: false,
-                 closeOnClick: true, // allowing closing on click
-                 pauseOnHover: true,
-                 draggable: true,
-                 progress: undefined,
-                 theme: "dark",  
-         
-            });  // correctly closing the toast
+      if (existingItem) {
+        // If it exists, update its quantity by adding quantityToAdd
+        const updatedCart = prevItems.map((item) =>
+          item.id === productToAdd.id ? { ...item, quantity: item.quantity + quantityToAdd } : item
+        );
+        toast.info(
+          `Increased quantity of ${productToAdd.name} by ${quantityToAdd} in cart!`, // Updated toast message
+          {
+            position: "top-center",
+            autoClose: 1000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: "dark",
+          }
+        );
+        return updatedCart;
+      } else {
+        // If it's a new item, add it with the specified quantity
+        toast.success(
+          `${quantityToAdd > 1 ? quantityToAdd + ' ' : ''}${productToAdd.name} added to cart! 🎉`, // Updated toast message
+          {
+            position: "top-center",
+            autoClose: 1000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: "dark",
+          }
+        );
+        return [...prevItems, { ...productToAdd, quantity: quantityToAdd }]; // Use quantityToAdd
+      }
+    });
+  };
+  // --- END of UPDATED addToCart FUNCTION ---
+
+
+  const decreaseQuantity = (productId) => {
+    setCartItems((prevItems) => {
+      const existingItem = prevItems.find((item) => item.id === productId);
+
+      if (existingItem && existingItem.quantity > 1) {
+        const updatedCart = prevItems.map((item) =>
+          item.id === productId ? { ...item, quantity: item.quantity - 1 } : item
+        );
+        toast.info(`Decreased quantity of ${existingItem.name}.`, {
+          position: "top-center",
+          autoClose: 1000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: "dark",
+        });
+        return updatedCart;
+      } else if (existingItem && existingItem.quantity === 1) {
+        toast.info(`Removed ${existingItem.name} from cart.`, {
+          position: "top-center",
+          autoClose: 1000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: "dark",
+        });
+        return prevItems.filter((item) => item.id !== productId);
+      }
+      return prevItems;
+    });
+  };
+
+  const removeFromCart = (productId) => {
+    const itemToRemove = cartItems.find(item => item.id === productId);
+    setCartItems((prevItems) => prevItems.filter((item) => item.id !== productId));
+    if (itemToRemove) {
+      toast.success(`${itemToRemove.name} removed from cart!`, {
+        position: "top-center",
+        autoClose: 1000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "dark",
+      });
+    }
+  };
+
+  // --- Order History State & Logic ---
+  const [orderHistory, setOrderHistory] = useState([]);
+
+  const placeOrder = () => {
+    if (cartItems.length === 0) {
+      toast.error(`Your cart is empty. Add items before checking out!`, {
+        position: "top-center",
+        autoClose: 1000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "dark",
+      });
+      return;
     }
 
-    // function to add items to the cart
-    const addToCart = (product)=>{
-        // adding product
-        setCartItems((prevItems)=> {
-            // checking if  the item already exists in the cart
-            const existingItem = prevItems.find((item)=> item.id === product.id );
+    const newOrder = {
+      id: Date.now(),
+      date: new Date().toLocaleString(),
+      items: [...cartItems],
+      totalAmount: cartTotal,
+    };
 
-            // if it exists 
-            if (existingItem) {
-                // if exists update its quantity
-                return prevItems.map((item) =>
-                    item.id === product.id ? { ...item, quantity: item.quantity + 1} : item
-                );
-            } else {
-                // if it's a new item , add it with a quanity of 1
-                return [...prevItems, { ...product, quantity: 1}];
-            }
-        })
-    }
+    setOrderHistory((prevOrders) => [...prevOrders, newOrder]);
+    setCartItems([]); // clearing the cart after placing the order
 
-    // function to remove an item from the cart
-    const removeFromCart = (productId) => {
-        setCartItems((prevItems)=> prevItems.filter((item) => item.id !== productId));
+    toast.success(`Order placed successfully! 🎉 Check your order history!`, {
+      position: "top-center",
+      autoClose: 1000,
+      hideProgressBar: false,
+      closeOnClick: true,
+      pauseOnHover: true,
+      draggable: true,
+      progress: undefined,
+      theme: "dark",
+    });
+  };
 
-        // toast
-        toast.success(`Product removed from the Cart`, { // dynamic essage
-                 position: "top-center",
-                 autoClose: 1000,  // shorter autoclose for immediate feedback
-                 hideProgressBar: false,
-                 closeOnClick: true, // allowing closing on click
-                 pauseOnHover: true,
-                 draggable: true,
-                 progress: undefined,
-                 theme: "dark",  
-         
-            });  // correctly closing the toast
-        
-    }
+  // --- Wishlist State & Logic ---
+  const [wishlist, setWishlist] = useState([]);
 
-    // state for managing the cart count 
-// const [cartItemCount, setCartItemCount] = cartItems.length;  // error
-    const cartItemCount = cartItems.length; 
+  const toggleWishlist = (productId) => {
+    setWishlist((prevWishlist) => {
+      if (prevWishlist.includes(productId)) {
+        toast.info(`Removed from wishlist.`, {
+          position: "top-center",
+          autoClose: 800,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: "dark",
+        });
+        return prevWishlist.filter((id) => id !== productId);
+      } else {
+        toast.success(`Added to wishlist! ❤️`, {
+          position: "top-center",
+          autoClose: 800,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: "dark",
+        });
+        return [...prevWishlist, productId];
+      }
+    });
+  };
 
-    // value to provide to the consumer
-    const contextValue = {
-        products, // ourlist of all the available products
-        cartItems, // items currently in the cart
-        cartItemCount, // for counting cartItemCount for notification
-        addToCart, // function to add items
-        removeFromCart, // function to remove items
-        orderHistory, // provide order histroy
-        placeOrder // provide placeOrder function
-    }
+  const isProductInWishlist = (productId) => {
+    return wishlist.includes(productId);
+  };
 
+  // --- Context Value ---
+  const contextValue = {
+    products: allProductsData,
+    cartItems,
+    wishlist,
+    orderHistory,
+    cartItemCount: cartItems.length,
+    totalItemsInCart,
+    cartTotal,
+    placeOrder,
+    addToCart, // Now correctly handles quantity
+    removeFromCart,
+    decreaseQuantity,
+    toggleWishlist,
+    isProductInWishlist,
+    getProductById,
+  };
 
-//   const [items,setItems] = useState([])
-
-
-
-    return (
-        <CartContext.Provider value={contextValue} >
-            {props.children}
-        </CartContext.Provider>
-    )
-}
+  return <CartContext.Provider value={contextValue}>{props.children}</CartContext.Provider>;
+};
