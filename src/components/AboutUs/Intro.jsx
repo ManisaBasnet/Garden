@@ -22,7 +22,7 @@ const Intro = () => {
             </span>
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
               Nurturing Nature,
-              <span className="text-green-600"> Growing Dreams</span>
+              <span className="text-[#45a837]"> Growing Dreams</span>
             </h1>
             <p className="text-lg text-gray-600 leading-relaxed text-justify">
               For over two decades, Green Haven Nursery has been your trusted partner in creating beautiful gardens
