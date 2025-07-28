@@ -90,7 +90,7 @@ const WhyChooseSection = () => {
        {/* ✅ Why Choose GreenHaven Section */}
       <section className="py-16 px-6 md:px-24 bg-white text-center">
         <h2 className="text-4xl md:text-5xl font-bold text-green-600 mb-6">
-          Why Choose GreenHaven?
+          Why Choose Little Nursery?
         </h2>
         <p className="text-gray-600 text-lg max-w-3xl mx-auto mb-12">
           We’re passionate about plants and committed to helping you create the perfect green space.

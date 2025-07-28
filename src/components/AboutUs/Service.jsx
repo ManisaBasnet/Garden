@@ -1,5 +1,4 @@
 import React from 'react';
-import item_pot from "../../assets/AboutImg/item_pot.jpg";
 import service_landscape from "../../assets/AboutImg/service_landscape.png";
 import service_rent from "../../assets/AboutImg/service_rent.jpg";
 import service_care from "../../assets/AboutImg/service_care.webp";

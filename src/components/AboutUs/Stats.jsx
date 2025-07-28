@@ -3,7 +3,7 @@ import React from 'react'
 const Stats = () => {
   return (
   <>
-  <section className="py-16 px-4 md:px-6 bg-green-600 text-white">
+  <section className="py-16 px-4 md:px-6 bg-[#45a837] text-white">
         <div className="container mx-auto max-w-6xl">
           <div className="grid md:grid-cols-4 gap-8 text-center">
             <div>
