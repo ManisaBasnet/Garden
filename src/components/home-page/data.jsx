@@ -10,6 +10,7 @@ import flowers from '../../assets/picture/flowers.jpg';
 import green from '../../assets/picture/green.jpg';
 
 
+
 export const slidesData = [
   {
     image: small,
