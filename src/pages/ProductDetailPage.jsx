@@ -106,9 +106,9 @@
 //             <p className="text-gray-600 mb-4 text-sm">Category: <span className="font-semibold">{product.category}</span></p>
 
 //             <div className="mb-4 flex items-baseline gap-3">
-//               <span className="text-3xl font-bold text-emerald-600">₹{product.price.toFixed(2)}</span>
+//               <span className="text-3xl font-bold text-emerald-600">Rs{product.price.toFixed(2)}</span>
 //               {product.oldPrice && (
-//                 <span className="text-xl text-gray-500 line-through">₹{product.oldPrice.toFixed(2)}</span>
+//                 <span className="text-xl text-gray-500 line-through">Rs{product.oldPrice.toFixed(2)}</span>
 //               )}
 //             </div>
 
@@ -300,9 +300,9 @@ const ProductDetailPage = () => {
             <p className="text-gray-600 mb-4 text-sm">Category: <span className="font-semibold">{product.category}</span></p>
 
             <div className="mb-4 flex items-baseline gap-3">
-              <span className="text-3xl font-bold text-emerald-600">₹{product.price.toFixed(2)}</span>
+              <span className="text-3xl font-bold text-emerald-600">Rs{product.price.toFixed(2)}</span>
               {product.oldPrice && (
-                <span className="text-xl text-gray-500 line-through">₹{product.oldPrice.toFixed(2)}</span>
+                <span className="text-xl text-gray-500 line-through">Rs{product.oldPrice.toFixed(2)}</span>
               )}
             </div>
 
