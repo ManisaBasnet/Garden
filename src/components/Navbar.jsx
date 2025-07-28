@@ -340,7 +340,7 @@ export default function Navbar() {
 
               {/* Order History */}
               <div className="relative group">
-                <NavLink className={navLinkStyle} to="/order-history">
+                <Link to="/order-history">
                   <button className="p-3 rounded-2xl flex justify-center items-center bg-gray-100 hover:bg-emerald-100 transition-colors duration-300">
                     <History className="w-6 h-6 relative text-gray-600 group-hover:text-emerald-600 cursor-pointer" />
                     {orderHistory.length > 0 && (
@@ -349,7 +349,7 @@ export default function Navbar() {
                       </span>
                     )}
                   </button>
-                </NavLink>
+                </Link>
               </div>
             </div>
 
