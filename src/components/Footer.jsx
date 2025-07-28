@@ -4,6 +4,7 @@ import { Facebook, Instagram, Twitter, Sprout } from "lucide-react";
 
 export default function Footer() {
   return (
+
     <footer className="bg-green-50 py-12 md:py-16 text-gray-700">
       <div className="container mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
         {/* Brand/Logo Section */}
@@ -12,27 +13,30 @@ export default function Footer() {
             <Sprout className="w-6 h-6" />
             <span>Little  Nursery</span>
           </Link>
-          <p className="text-sm text-gray-600">
-            Nurturing young minds and fostering growth in a loving environment.
+          <p className="text-sm text-gray-600 text-justify">
+            The glory of gardening: hands in the dirt, head in the sun, heart with nature.
           </p>
         </div>
 
         {/* Navigation Links */}
         <div className="grid gap-2">
           <h3 className="text-md font-semibold text-gray-800 mb-2">Quick Links</h3>
-          <Link href="#" className="text-sm hover:underline underline-offset-4">About Us</Link>
-          <Link href="#" className="text-sm hover:underline underline-offset-4">Our Programs</Link>
-          <Link href="#" className="text-sm hover:underline underline-offset-4">Admissions</Link>
-          <Link href="#" className="text-sm hover:underline underline-offset-4">Contact Us</Link>
+          <Link to="/" className="text-sm hover:underline underline-offset-4">Home</Link>
+          <Link to="/about-us" className="text-sm hover:underline underline-offset-4">About Us</Link>
+          <Link to="/Products" className="text-sm hover:underline underline-offset-4">Our Products</Link>
+          <Link to="/contact-us" className="text-sm hover:underline underline-offset-4">Contact Us</Link>
         </div>
-
+{/*  */}
         {/* Resources Links */}
         <div className="grid gap-2">
-          <h3 className="text-md font-semibold text-gray-800 mb-2">Resources</h3>
-          <Link href="#" className="text-sm hover:underline underline-offset-4">Parent Portal</Link>
-          <Link href="#" className="text-sm hover:underline underline-offset-4">FAQs</Link>
-          <Link href="#" className="text-sm hover:underline underline-offset-4">Blog</Link>
-          <Link href="#" className="text-sm hover:underline underline-offset-4">Testimonials</Link>
+          <h3 className="text-md font-semibold text-gray-800 mb-2">Categories</h3>
+         <ul className="space-y-2 text-sm">
+          <li >Flower Plants</li>
+          <li >Seed Balls</li>
+          <li >Vegetable Plants</li>
+          <li >Return Gits</li>
+        </ul>
+
         </div>
 
         {/* Contact & Social Media */}
@@ -66,6 +70,7 @@ export default function Footer() {
       </div>
     </footer>
   );
+
 }
 
 function MailIcon(props) {
@@ -103,6 +108,6 @@ function PhoneIcon(props) {
       {...props}
     >
       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.65A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-    </svg>
-  );
+    </svg>
+  );
 }

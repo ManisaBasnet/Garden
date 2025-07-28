@@ -1,267 +1,68 @@
-import React, { useEffect, useState, useRef } from "react";
-import small from "../assets/picture/small.jpg";
-import flowers from "../assets/picture/flowers.jpg";
-import green from "../assets/picture/green.jpg";
+import React, { useState } from "react";
 
-const slides = [
-  {
-    image: small,
-    title: "Shaping the Future of Gardening",
-    subtitle: "A garden is a friend you can visit anytime",
-    buttonText: "About Us",
-  },
-  {
-    image: flowers,
-    title: "Grow With Nature",
-    subtitle: "Green your space with our vibrant nursery collection",
-    buttonText: "Explore Shop",
-  },
-  {
-    image: green,
-    title: "Fresh Plants, Fresh Air",
-    subtitle: "Make your home a greener place",
-    buttonText: "View Services",
-  },
-];
+// Import components
+import HeroSlider from "../components/home-page/HeroSlider";
+import WhyChooseSection from "../components/home-page/WhyChooseSection";
+// import PopularEssentialsSection from "../components/home-page/PopularEssentialsSection";
+import { allProducts } from "../data/ProductsPage/product.js";
+import { slidesData } from "../components/home-page/data";
+import TopProductsSection from "../components/product-page/TopProductsSection";
+import { Link } from "react-router-dom";
 
-export default function SmoothSlideSlider() {
-  const [current, setCurrent] = useState(0);
+// ✅ Import Contact section
+import ContactPage from "../pages/ContactPage.jsx"
+import { MdContactPage } from "react-icons/md";
+
+export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
+  const [wishlist, setWishlist] = useState([]);
 
-  // Preload images
-  useEffect(() => {
-    let loaded = 0;
-    slides.forEach((slide) => {
-      const img = new Image();
-      img.src = slide.image;
-      img.onload = () => {
-        loaded++;
-        if (loaded === slides.length) setIsLoading(false);
-      };
-      img.onerror = () => {
-        loaded++;
-        if (loaded === slides.length) setIsLoading(false);
-      };
-    });
-  }, []);
-
-  // Auto slide every 5 seconds
-  useEffect(() => {
-    if (isLoading) return;
-    const interval = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % slides.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, [isLoading]);
-
-  if (isLoading) {
-    return (
-      <div className="h-screen w-full flex justify-center items-center bg-black text-white text-2xl">
-        Loading...
-      </div>
+  const handleWishlist = (id) => {
+    setWishlist((prevWishlist) =>
+      prevWishlist.includes(id)
+        ? prevWishlist.filter((item) => item !== id)
+        : [...prevWishlist, id]
     );
-  }
+  };
 
   return (
-    <div className="relative w-full h-screen overflow-hidden bg-black font-sans select-none">
-      {/* Slides container */}
-      <div
-        className="flex h-full transition-transform duration-700 ease-in-out"
-        style={{ transform: `translateX(-${current * 100}%)` }}
-      >
-        {slides.map((slide, index) => (
-          <div key={index} className="flex-shrink-0 w-full h-full relative">
-            <img
-              src={slide.image}
-              alt={`Slide ${index}`}
-              className="w-full h-full object-cover brightness-75"
-              draggable={false}
-            />
-            <div className="absolute inset-0 bg-black/60 flex flex-col justify-center items-start px-10 md:px-24 text-white">
-              <h1 className="text-4xl md:text-6xl font-bold mb-4 max-w-2xl drop-shadow-lg">
-                {slide.title}
-              </h1>
-              <p className="text-lg md:text-xl mb-6 max-w-xl drop-shadow-md">
-                {slide.subtitle}
-              </p>
-              <button className="bg-[#45a837] hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-full transition">
-                {slide.buttonText}
-              </button>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Dot indicators */}
-      <div className="absolute bottom-5 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
-        {slides.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrent(index)}
-            className={`w-3 h-3 rounded-full focus:outline-none cursor-pointer ${
-              current === index ? "bg-[#45a837]" : "bg-white/70"
-            } transition`}
-            aria-label={`Go to slide ${index + 1}`}
-          />
-        ))}
-      </div>
-    
-      {/* ✅ Why Choose GreenHaven Section */}
-      <section className="py-16 px-6 md:px-24 bg-white text-center">
-        <h2 className="text-4xl md:text-5xl font-bold text-green-600 mb-6">
-          Why Choose GreenHaven?
-        </h2>
-        <p className="text-gray-600 text-lg max-w-3xl mx-auto mb-12">
-          We’re passionate about plants and committed to helping you create the
-          perfect green space.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {[
-            {
-              title: "Top Quality Plants",
-              desc: "Healthy, well-cared-for plants from trusted growers to ensure your garden flourishes.",
-              icon: <path d="M12 2l2 7h7l-5.5 4 2 7-6-4-6 4 2-7L3 9h7z" />,
-            },
-            {
-              title: "Expert Guidance",
-              desc: "Our nursery experts are here to help with care tips, design ideas, and plant recommendations.",
-              icon: (
-                <>
-                  <path d="M12 20h9" />
-                  <path d="M9 4v9a3 3 0 0 0 3 3h9" />
-                  <circle cx="6" cy="6" r="3" />
-                </>
-              ),
-            },
-            {
-              title: "Eco-Friendly Practice",
-              desc: "We use sustainable methods and materials that are safe for the environment.",
-              icon: (
-                <>
-                  <path d="M12 2a10 10 0 1 0 10 10" />
-                  <path d="M12 12l6-6" />
-                </>
-              ),
-            },
-            {
-              title: "Customer Support",
-              desc: "We’re here for you before and after your purchase. Your garden success is our goal.",
-              icon: (
-                <>
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </>
-              ),
-            },
-          ].map((item, idx) => (
-            <div
-              key={idx}
-              className="bg-green-50 p-6 rounded-2xl shadow-md hover:shadow-lg transition"
-            >
-              <div className="bg-green-100 text-green-700 p-4 rounded-full inline-block mb-4">
-                <svg
-                  className="w-8 h-8"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  viewBox="0 0 24 24"
-                >
-                  {item.icon}
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
-              <p className="text-gray-600 text-sm">{item.desc}</p>
-            </div>
-          ))}
+    <div className="font-sans relative">
+      {isLoading && (
+        <div className="h-screen w-full flex justify-center items-center bg-black text-white text-2xl">
+          Loading...
         </div>
-      </section>
+      )}
 
-      {/* 🌱 Popular Garden Essentials Section */}
-      <section className="bg-green-50 py-16 px-6 md:px-24 text-center">
-        <h2 className="text-4xl md:text-5xl font-bold text-green-800 mb-4">
-          Popular Garden Essentials
-        </h2>
-        <p className="text-gray-600 text-lg max-w-3xl mx-auto mb-12">
-          Everything you need to make your garden flourish
-        </p>
+      <div className={`${isLoading ? "hidden" : "block"}`}>
+        {/* 🌿 Sliding Image Section */}
+        <HeroSlider
+          slides={slidesData}
+          isLoading={isLoading}
+          setIsLoading={setIsLoading}
+        />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
-          {[
-            {
-              title: "Classic Rose Bush",
-              desc: "Fragrant and beautiful, a garden favorite",
-              price: "$29.99",
-              image: "/assets/products/rose.jpg",
-            },
-            {
-              title: "Organic Vegetable Seed Pack",
-              desc: "Start your own healthy, organic garden",
-              price: "$14.99",
-              image: "/assets/products/seeds.jpg",
-            },
-            {
-              title: "Decorative Pots Set",
-              desc: "Stylish and durable pots to complement your plants",
-              price: "$39.99",
-              image: "/assets/products/pots.jpg",
-            },
-            {
-              title: "Premium Potting Soil",
-              desc: "Nutrient-rich soil mix for all plant types",
-              price: "$9.99",
-              image: "/assets/products/soil.jpg",
-            },
-            {
-              title: "Organic Fertilizer",
-              desc: "Safe and effective nutrients for healthy growth",
-              price: "$12.50",
-              image: "/assets/products/fertilizer.jpg",
-            },
-            {
-              title: "Gardening Tool Kit",
-              desc: "Everything you need to dig, prune, and plant",
-              price: "$24.99",
-              image: "/assets/products/tools.jpg",
-            },
-          ].map((product, idx) => (
-            <div
-              key={idx}
-              className="bg-white rounded-2xl shadow-md hover:shadow-xl transition overflow-hidden"
-            >
-              <img
-                src={product.image}
-                alt={product.title}
-                className="h-48 w-full object-cover"
-              />
-              <div className="p-6 text-left">
-                <h3 className="text-xl font-semibold text-green-800 mb-1">
-                  {product.title}
-                </h3>
-                <p className="text-gray-600 text-sm mb-3">{product.desc}</p>
-                <div className="flex items-center justify-between">
-                  <span className="text-green-600 font-bold text-lg">
-                    {product.price}
-                  </span>
-                  <button className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition">
-                    Add to Cart
-                  </button>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        {/* ✅ Why Choose GreenHaven Section */}
+        <WhyChooseSection />
 
-        {/* Button to More Products */}
-        <div className="mt-12">
-          <a href="/products">
-            <button className="bg-[#45a837] hover:bg-green-700 text-white font-semibold px-8 py-3 rounded-full transition text-lg">
+        {/* 🌱 Top Products Section */}
+        <TopProductsSection
+          allProducts={allProducts.slice(0, 6)}
+          onWishlist={handleWishlist}
+          wishlist={wishlist}
+        />
+
+        {/* 👇 See More Products Button */}
+        <div className="mt-4 flex justify-center">
+          <Link to="/products">
+            <button className="bg-[#45a837] hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-full transition text-sm shadow-md">
               See More Products →
             </button>
-          </a>
+          </Link>
         </div>
-      </section>
+
+        {/* 📩 Contact Section */}
+        <ContactPage />
+      </div>
     </div>
   );
 }

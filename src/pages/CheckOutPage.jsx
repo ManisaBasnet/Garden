@@ -1,10 +1,12 @@
 import React from 'react'
+import Checkout from '../components/Checkout'
 
 const CheckOutPage = () => {
   return (
-    <div>
-      Check out page
-    </div>
+    <div className=" flex items-center justify-center min-h-screen p-4">
+      <Checkout />
+</div>
+
   )
 }
 
