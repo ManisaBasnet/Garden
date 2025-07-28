@@ -313,8 +313,9 @@ export const  allProducts = [
       "https://i.pinimg.com/736x/2c/1f/c0/2c1fc011e77f054f56a2992815f8e332.jpg",
     images: [
       "https://i.pinimg.com/736x/2c/1f/c0/2c1fc011e77f054f56a2992815f8e332.jpg",
-      "https://i.pinimg.com/736x/b2/23/e8/b223e8e2e28e4e9b9c0f9a2e6e3c0b0b.jpg", // Example: Peace Lily in a white pot
-      "https://i.pinimg.com/736x/5f/1b/3c/5f1b3c8f8d9c2e0e4c6c9e0d1d2c2f7c.jpg", // Example: Close-up of Peace Lily flower
+      "https://i.pinimg.com/736x/2c/1f/c0/2c1fc011e77f054f56a2992815f8e332.jpg",
+      "https://i.pinimg.com/736x/2c/1f/c0/2c1fc011e77f054f56a2992815f8e332.jpg",
+       // Example: Close-up of Peace Lily flower
     ],
     desc: "Low-light indoor plant with air purifying qualities.",
     rating: 4.8,
@@ -337,8 +338,8 @@ export const  allProducts = [
       "https://i.pinimg.com/1200x/42/08/9a/42089a0f8af51ae4d21460efcda9bed6.jpg",
     images: [
       "https://i.pinimg.com/1200x/42/08/9a/42089a0f8af51ae4d21460efcda9bed6.jpg",
-      "https://i.pinimg.com/736x/8f/3e/2a/8f3e2a8f8e0d4c8e7e1b7f0e3e2b2c3a.jpg", // Example: Tall snake plant in modern decor
-      "https://i.pinimg.com/736x/1a/0d/1c/1a0d1c1c1c1c1c1c1c1c1c1c1c1c1c1c.jpg", // Example: Close-up of snake plant leaves
+      "https://i.pinimg.com/1200x/42/08/9a/42089a0f8af51ae4d21460efcda9bed6.jpg",
+      "https://i.pinimg.com/1200x/42/08/9a/42089a0f8af51ae4d21460efcda9bed6.jpg",
     ],
     desc: "Hardy plant, great for oxygen and modern decor.",
     rating: 4.9,
@@ -361,8 +362,8 @@ export const  allProducts = [
       "https://i.pinimg.com/1200x/3f/63/aa/3f63aac160ebc3fc3800f432132eb50e.jpg",
     images: [
       "https://i.pinimg.com/1200x/3f/63/aa/3f63aac160ebc3fc3800f432132eb50e.jpg",
-      "https://i.pinimg.com/736x/e4/f0/2c/e4f02c0d9a6f1a0d9b8f0d8a0c0a0d0c.jpg", // Example: ZZ plant in a terracotta pot
-      "https://i.pinimg.com/736x/a2/3b/4c/a23b4c9b9b9b9b9b9b9b9b9b9b9b9b9b.jpg", // Example: Close-up of glossy ZZ leaves
+      "https://i.pinimg.com/1200x/3f/63/aa/3f63aac160ebc3fc3800f432132eb50e.jpg",
+      "https://i.pinimg.com/1200x/3f/63/aa/3f63aac160ebc3fc3800f432132eb50e.jpg",
     ],
     desc: "Drought-tolerant glossy-leaf houseplant.",
     rating: 4.7,
@@ -385,8 +386,8 @@ export const  allProducts = [
       "https://i.pinimg.com/1200x/2c/2e/2b/2c2e2b57cefd7a2830a7defd780e7d95.jpg",
     images: [
       "https://i.pinimg.com/1200x/2c/2e/2b/2c2e2b57cefd7a2830a7defd780e7d95.jpg",
-      "https://i.pinimg.com/736x/1c/2a/3b/1c2a3b4c4c4c4c4c4c4c4c4c4c4c4c4c.jpg", // Example: Spider plant with 'babies'
-      "https://i.pinimg.com/736x/5e/6d/7f/5e6d7f7f7f7f7f7f7f7f7f7f7f7f7f7f.jpg", // Example: Spider plant in a hanging basket
+      "https://i.pinimg.com/1200x/2c/2e/2b/2c2e2b57cefd7a2830a7defd780e7d95.jpg",
+      "https://i.pinimg.com/1200x/2c/2e/2b/2c2e2b57cefd7a2830a7defd780e7d95.jpg",
     ],
     desc: "Easy to grow, improves indoor air quality.",
     rating: 4.6,
@@ -409,8 +410,8 @@ export const  allProducts = [
       "https://i.pinimg.com/1200x/68/43/0c/68430c772c68ca98b8d2851d5421fb93.jpg",
     images: [
       "https://i.pinimg.com/1200x/68/43/0c/68430c772c68ca98b8d2851d5421fb93.jpg",
-      "https://i.pinimg.com/736x/7f/1a/2d/7f1a2d2d2d2d2d2d2d2d2d2d2d2d2d2d.jpg", // Example: Areca palm in a living room corner
-      "https://i.pinimg.com/736x/3e/4c/5d/3e4c5d5e5d5e5d5e5d5e5d5e5d5e5d5e.jpg", // Example: Close-up of areca palm fronds
+      "https://i.pinimg.com/1200x/68/43/0c/68430c772c68ca98b8d2851d5421fb93.jpg",
+      "https://i.pinimg.com/1200x/68/43/0c/68430c772c68ca98b8d2851d5421fb93.jpg",
     ],
     desc: "Lush tropical palm for corner decor.",
     rating: 4.8,
@@ -433,8 +434,8 @@ export const  allProducts = [
       "https://i.pinimg.com/736x/b8/01/81/b8018103c0865ce078dbba5b8e91e1ae.jpg",
     images: [
       "https://i.pinimg.com/736x/b8/01/81/b8018103c0865ce078dbba5b8e91e1ae.jpg",
-      "https://i.pinimg.com/736x/a1/b2/c3/a1b2c3c3c3c3c3c3c3c3c3c3c3c3c3c3.jpg", // Example: Assortment of mini cacti
-      "https://i.pinimg.com/736x/c5/d6/e7/c5d6e7e7e7e7e7e7e7e7e7e7e7e7e7e7.jpg", // Example: Cactus in a decorative pot
+      "https://i.pinimg.com/736x/b8/01/81/b8018103c0865ce078dbba5b8e91e1ae.jpg",
+      "https://i.pinimg.com/736x/b8/01/81/b8018103c0865ce078dbba5b8e91e1ae.jpg",
     ],
     desc: "Cute mini cactus in clay pot.",
     rating: 4.5,
@@ -459,8 +460,8 @@ export const  allProducts = [
       "https://i.pinimg.com/1200x/be/d2/73/bed273cff7d22c8539c1cac1e974bba3.jpg",
     images: [
       "https://i.pinimg.com/1200x/be/d2/73/bed273cff7d22c8539c1cac1e974bba3.jpg",
-      "https://i.pinimg.com/736x/d4/e5/f6/d4e5f6f6f6f6f6f6f6f6f6f6f6f6f6f6.jpg", // Example: Garden vase with flowers
-      "https://i.pinimg.com/736x/e8/9f/c0/e89fc0c0c0c0c0c0c0c0c0c0c0c0c0c0.jpg", // Example: Close-up of vase texture
+      "https://i.pinimg.com/1200x/be/d2/73/bed273cff7d22c8539c1cac1e974bba3.jpg",
+      "https://i.pinimg.com/1200x/be/d2/73/bed273cff7d22c8539c1cac1e974bba3.jpg",
     ],
     desc: "Elegant ceramic vase for indoor plants.",
     rating: 4.4,
@@ -483,8 +484,8 @@ export const  allProducts = [
       "https://i.pinimg.com/1200x/23/40/3e/23403ead7bad0e95b6f25b1be493e529.jpg",
     images: [
       "https://i.pinimg.com/1200x/23/40/3e/23403ead7bad0e95b6f25b1be493e529.jpg",
-      "https://i.pinimg.com/736x/b7/c1/d2/b7c1d2d2d2d2d2d2d2d2d2d2d2d2d2d2.jpg", // Example: Glass pot with roots visible
-      "https://i.pinimg.com/736x/f9/a0/b1/f9a0b1b1b1b1b1b1b1b1b1b1b1b1b1b1.jpg", // Example: Glass pot with water and plant
+      "https://i.pinimg.com/1200x/23/40/3e/23403ead7bad0e95b6f25b1be493e529.jpg",
+      "https://i.pinimg.com/1200x/23/40/3e/23403ead7bad0e95b6f25b1be493e529.jpg",
     ],
     desc: "Transparent vase perfect for hydroponics.",
     rating: 4.6,
@@ -507,8 +508,8 @@ export const  allProducts = [
       "https://i.pinimg.com/1200x/98/d7/45/98d74531222f13f53847875f07760171.jpg",
     images: [
       "https://i.pinimg.com/1200x/98/d7/45/98d74531222f13f53847875f07760171.jpg",
-      "https://i.pinimg.com/736x/2e/3f/4c/2e3f4c4c4c4c4c4c4c4c4c4c4c4c4c4c.jpg", // Example: Clay planter with a succulent
-      "https://i.pinimg.com/736x/7d/8e/9f/7d8e9f9f9f9f9f9f9f9f9f9f9f9f9f9f.jpg", // Example: Close-up of clay texture
+      "https://i.pinimg.com/1200x/98/d7/45/98d74531222f13f53847875f07760171.jpg",
+      "https://i.pinimg.com/1200x/98/d7/45/98d74531222f13f53847875f07760171.jpg",
     ],
     desc: "Handcrafted terracotta clay pot.",
     rating: 4.3,
@@ -531,8 +532,8 @@ export const  allProducts = [
       "https://i.pinimg.com/736x/7b/25/72/7b25720169b26ada2c0c8857d4e255e1.jpg",
     images: [
       "https://i.pinimg.com/736x/7b/25/72/7b25720169b26ada2c0c8857d4e255e1.jpg",
-      "https://i.pinimg.com/736x/1a/2b/3c/1a2b3c3c3c3c3c3c3c3c3c3c3c3c3c3c.jpg", // Example: Marble vase with a single stem flower
-      "https://i.pinimg.com/736x/5f/6g/7h/5f6g7h7h7h7h7h7h7h7h7h7h7h7h7h7h.jpg", // Example: Close-up of marble pattern
+      "https://i.pinimg.com/736x/7b/25/72/7b25720169b26ada2c0c8857d4e255e1.jpg",
+      "https://i.pinimg.com/736x/7b/25/72/7b25720169b26ada2c0c8857d4e255e1.jpg",
     ],
     desc: "Premium finish with marble texture.",
     rating: 4.7,
@@ -555,8 +556,8 @@ export const  allProducts = [
       "https://i.pinimg.com/736x/58/f6/d9/58f6d93bdce4307f82046154ca094573.jpg",
     images: [
       "https://i.pinimg.com/736x/58/f6/d9/58f6d93bdce4307f82046154ca094573.jpg",
-      "https://i.pinimg.com/736x/7e/8f/9g/7e8f9g9g9g9g9g9g9g9g9g9g9g9g9g9g.jpg", // Example: Wall hanging vase with string of pearls
-      "https://i.pinimg.com/736x/2b/3c/4d/2b3c4d4d4d4d4d4d4d4d4d4d4d4d4d4d.jpg", // Example: Multiple wall hanging vases on a wall
+      "https://i.pinimg.com/736x/58/f6/d9/58f6d93bdce4307f82046154ca094573.jpg",
+      "https://i.pinimg.com/736x/58/f6/d9/58f6d93bdce4307f82046154ca094573.jpg",
     ],
     desc: "Space-saving hanging vase design.",
     rating: 4.2,
@@ -581,8 +582,8 @@ export const  allProducts = [
       "https://i.pinimg.com/1200x/1b/ac/d1/1bacd1e910f6bb162960519932262310.jpg",
     images: [
       "https://i.pinimg.com/1200x/1b/ac/d1/1bacd1e910f6bb162960519932262310.jpg",
-      "https://i.pinimg.com/736x/3d/4e/5f/3d4e5f5f5f5f5f5f5f5f5f5f5f5f5f5f.jpg", // Example: Packet of sunflower seeds
-      "https://i.pinimg.com/736x/6c/7d/8e/6c7d8e8e8e8e8e8e8e8e8e8e8e8e8e8e.jpg", // Example: Sprouting sunflower seeds
+      "https://i.pinimg.com/1200x/1b/ac/d1/1bacd1e910f6bb162960519932262310.jpg",
+      "https://i.pinimg.com/1200x/1b/ac/d1/1bacd1e910f6bb162960519932262310.jpg",
     ],
     desc: "Grow bright sunflowers easily.",
     rating: 4.5,
@@ -605,8 +606,8 @@ export const  allProducts = [
       "https://i.pinimg.com/736x/7c/9a/cd/7c9acda34aa81c5e068b0a7931fde5a5.jpg",
     images: [
       "https://i.pinimg.com/736x/7c/9a/cd/7c9acda34aa81c5e068b0a7931fde5a5.jpg",
-      "https://i.pinimg.com/736x/8e/9f/a0/8e9fa0a0a0a0a0a0a0a0a0a0a0a0a0a0.jpg", // Example: Mint leaves in a bundle
-      "https://i.pinimg.com/736x/1d/2e/3f/1d2e3f3f3f3f3f3f3f3f3f3f3f3f3f3f.jpg", // Example: Growing mint in a pot
+      "https://i.pinimg.com/736x/7c/9a/cd/7c9acda34aa81c5e068b0a7931fde5a5.jpg",
+      "https://i.pinimg.com/736x/7c/9a/cd/7c9acda34aa81c5e068b0a7931fde5a5.jpg",
     ],
     desc: "Fresh mint leaves for kitchen garden.",
     rating: 4.6,
@@ -629,8 +630,9 @@ export const  allProducts = [
       "https://i.pinimg.com/1200x/14/4e/1d/144e1d102c2a7f0db1cb900a18894dcd.jpg",
     images: [
       "https://i.pinimg.com/1200x/14/4e/1d/144e1d102c2a7f0db1cb900a18894dcd.jpg",
-      "https://i.pinimg.com/736x/4d/5e/6f/4d5e6f6f6f6f6f6f6f6f6f6f6f6f6f6f.jpg", // Example: Coriander seeds in a bowl
-      "https://i.pinimg.com/736x/7e/8f/9g/7e8f9g9g9g9g9g9g9g9g9g9g9g9g9g9g.jpg", // Example: Fresh coriander plant
+      "https://i.pinimg.com/1200x/14/4e/1d/144e1d102c2a7f0db1cb900a18894dcd.jpg",
+      "https://i.pinimg.com/1200x/14/4e/1d/144e1d102c2a7f0db1cb900a18894dcd.jpg",
+
     ],
     desc: "Grow aromatic coriander at home.",
     rating: 4.4,
@@ -653,8 +655,8 @@ export const  allProducts = [
       "https://i.pinimg.com/736x/b3/90/0d/b3900d6a26cc5f53aa687818a0c67b5c.jpg",
     images: [
       "https://i.pinimg.com/736x/b3/90/0d/b3900d6a26cc5f53aa687818a0c67b5c.jpg",
-      "https://i.pinimg.com/736x/1d/2f/3d/1d2f3d3d3d3d3d3d3d3d3d3d3d3d3d3d.jpg", // Example: Fresh basil leaves
-      "https://i.pinimg.com/736x/5e/6f/7h/5e6f7h7h7h7h7h7h7h7h7h7h7h7h7h7h.jpg", // Example: Basil growing in a garden
+      "https://i.pinimg.com/736x/b3/90/0d/b3900d6a26cc5f53aa687818a0c67b5c.jpg",
+      "https://i.pinimg.com/736x/b3/90/0d/b3900d6a26cc5f53aa687818a0c67b5c.jpg",
     ],
     desc: "Ideal for herbal and medicinal gardens.",
     rating: 4.7,

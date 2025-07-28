@@ -20,6 +20,7 @@ import ProductPage from './pages/ProductPage'
 import ProductDetailPage from './pages/ProductDetailPage'
 import ContactPage from './pages/ContactPage'
 import BlogDetailPage from './pages/BlogDetailPage'
+import { ToastContainer } from 'react-toastify'
 
 
 
@@ -37,6 +38,7 @@ const App = () => {
   return (
     <>
        {/* <BrowserRouter> */}
+
               <Routes>
                 <Route path='/' element={<Layout />} >
                   <Route index element={<HomePage />} />
