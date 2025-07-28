@@ -45,16 +45,22 @@ export default function Home() {
         <WhyChooseSection />
 
         {/* 🌱 Top Products Section */}
-        <TopProductsSection
+        {/* <TopProductsSection
           allProducts={allProducts.slice(0, 6)}
           onWishlist={handleWishlist}
           wishlist={wishlist}
+        /> */}
+        <TopProductsSection
+          allProducts={allProducts}
+          onWishlist={handleWishlist}
+          wishlist={wishlist}
         />
+        
 
         {/* 👇 See More Products Button */}
         <div className="mt-4 flex justify-center">
           <Link to="/products">
-            <button className="bg-[#45a837] hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-full transition text-sm shadow-md">
+            <button className="bg-[#45a837] hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-full transition text-sm shadow-md cursor-pointer my-4">
               See More Products →
             </button>
           </Link>

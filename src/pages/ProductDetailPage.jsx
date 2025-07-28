@@ -335,14 +335,14 @@ const ProductDetailPage = () => {
             <div className="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 mb-6">
               <button
                 onClick={handleAddToCart}
-                className="bg-emerald-600 flex items-center justify-center gap-2 text-white px-6 py-3 rounded-lg hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-colors duration-300 text-lg font-semibold"
+                className="bg-emerald-600 flex items-center justify-center gap-2 text-white px-6 py-3 rounded-lg hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-colors duration-300 text-lg font-semibold cursor-pointer"
               >
                 <ShoppingCart className="size-6" />
                 Add to Cart
               </button>
               <button
                 onClick={handleToggleWishlist}
-                className={`flex items-center justify-center gap-2 px-6 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 transition-colors duration-300 text-lg font-semibold
+                className={`flex items-center justify-center gap-2 px-6 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 transition-colors duration-300 text-lg font-semibold cursor-pointer
                   ${isInWishlist
                     ? 'bg-red-500 text-white hover:bg-red-600 focus:ring-red-500' // If in wishlist, show as red
                     : 'bg-gray-200 text-gray-800 hover:bg-gray-300 focus:ring-gray-500' // If not, show as gray
