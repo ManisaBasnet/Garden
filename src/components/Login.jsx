@@ -157,7 +157,7 @@ const Login = () => {
             <input 
               type="checkbox" 
               id="remember" 
-              className="h-4 w-4 text-[#4F39F6] focus:ring-[#4F39F6] border-gray-300 rounded" 
+              className="h-4 w-4 text-[#45a837] focus:ring-[#45a837] border-gray-300 rounded" 
             />
             <label 
               htmlFor="remember" 
@@ -173,7 +173,7 @@ const Login = () => {
         </div>
         <button 
           type="submit" 
-          className="cursor-pointer w-full flex justify-center py-2 px-4 sm:py-3 border border-transparent rounded-lg shadow-sm text-sm sm:text-base font-medium text-white bg-[#4F39F6] hover:bg-[#4F39F6] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#4F39F6]"
+          className="cursor-pointer w-full flex justify-center py-2 px-4 sm:py-3 border border-transparent rounded-lg shadow-sm text-sm sm:text-base font-medium text-white bg-[#45a837] hover:bg-[#45a837] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#45a837]"
         >
           <span>Log In</span>
         </button>
@@ -182,7 +182,7 @@ const Login = () => {
         Don't have an account?
         <Link 
           to="/register" 
-          className="font-medium text-[#4F39F6] hover:text-[#4F39F6]"
+          className="font-medium px-2 text-[#45a837] hover:text-[#45a837]"
         >
           Register now
         </Link>

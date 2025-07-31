@@ -2,6 +2,7 @@ import React from 'react'
 import { Leaf, Award, ShoppingCart, Phone } from "lucide-react"
 import { Link } from "react-router-dom";
 import GardenIntro from "../../assets/AboutImg/GardenIntro.jpg"
+import { Link } from "react-router-dom";
 
 const Intro = () => {
   const handleScrollToContact = () => {
@@ -32,7 +33,8 @@ const Intro = () => {
             </p>
 
             <div className="flex flex-wrap gap-4">
-            <Link to="/products">
+              <Link to="/products">
+
               <button className="px-6 py-3 bg-[#45a837] hover:bg-[#44a837e0] text-white cursor-pointer font-medium rounded-lg transition-colors flex items-center gap-2">
                 <ShoppingCart className="w-4 h-4" />
                 Shop Now

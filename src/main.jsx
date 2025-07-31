@@ -4,14 +4,16 @@ import './index.css'
 import App from './App.jsx'
 import { ContextProvider } from './context/CartContext.jsx'
 import { BrowserRouter as Router } from 'react-router-dom'
+import { ToastContainer } from 'react-toastify'
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <Router >
-        <ContextProvider >
-      <App />
+  // <StrictMode>
+    <ContextProvider >
+      <Router >
+      <ToastContainer />
+          <App />
+      </Router>
     </ContextProvider>    
-    </Router>
   
-  </StrictMode>,
+  //  </StrictMode>
 )
