@@ -484,11 +484,11 @@ const ProductPage = () => {
 
       <main className="max-w-7xl mx-auto px-6 py-12">
         {/* Top Products */}
-        <TopProductsSection
+        {/* <TopProductsSection
           allProducts={products} // Use products from context
           onWishlist={toggleWishlist} // Pass toggleWishlist from context
           wishlist={wishlist} // Pass wishlist from context
-        />
+        /> */}
 
         {/* Categories */}
         <CategoryFilter
@@ -520,6 +520,15 @@ const ProductPage = () => {
         ) : (
           <NoProductsFound onClearFilters={handleClearFilters} />
         )}
+
+        <br/>
+        <br/>
+
+        <TopProductsSection
+          allProducts={products} // Use products from context
+          onWishlist={toggleWishlist} // Pass toggleWishlist from context
+          wishlist={wishlist} // Pass wishlist from context
+        />
 
         <br />
 

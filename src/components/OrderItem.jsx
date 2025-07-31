@@ -253,7 +253,7 @@ export default function OrderItem({ order }) {
 
   // total amount of order history product
   // const displayTotal = order?.total ? parseFloat(order.total).toFixed(2) : '0.00';
-  const displayTotal = order?.totalAmount ? parseFloat(order.totalAmount).toFixed(2) : '0.00';
+  const displayTotal = order?.total ? parseFloat(order.total).toFixed(2) : '0.00';
 
   return (
     <div className="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden">
