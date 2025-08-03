@@ -10,7 +10,7 @@ createRoot(document.getElementById('root')).render(
   // <StrictMode>
     <ContextProvider >
       <Router >
-      <ToastContainer />
+      
           <App />
       </Router>
     </ContextProvider>    
