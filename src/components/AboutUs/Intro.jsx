@@ -2,7 +2,7 @@ import React from 'react'
 import { Leaf, Award, ShoppingCart, Phone } from "lucide-react"
 import { Link } from "react-router-dom";
 import GardenIntro from "../../assets/AboutImg/GardenIntro.jpg"
-import { Link } from "react-router-dom";
+
 
 const Intro = () => {
   const handleScrollToContact = () => {
