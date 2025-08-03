@@ -7,13 +7,12 @@ import { BrowserRouter as Router } from 'react-router-dom'
 import { ToastContainer } from 'react-toastify'
 
 createRoot(document.getElementById('root')).render(
-  // <StrictMode>
+  <StrictMode>
     <ContextProvider >
       <Router >
-      
           <App />
       </Router>
     </ContextProvider>    
   
-  //  </StrictMode>
+    </StrictMode>
 )
