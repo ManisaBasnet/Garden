@@ -16,7 +16,7 @@ const NoProductsFound = ({ onClearFilters }) => {
       </p>
       <button
         onClick={onClearFilters}
-        className="bg-emerald-500 text-white px-6 py-3 rounded-2xl font-medium hover:bg-emerald-600 transition-colors"
+        className="bg-primary text-white px-6 py-3 rounded-2xl font-medium hover:bg-primary transition-colors"
       >
         Clear filters
       </button>

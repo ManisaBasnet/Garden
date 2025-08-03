@@ -61,14 +61,14 @@ const ProductCard = ({ product, onWishlist, wishlist }) => {
               ({product.reviews} reviews)
             </span>
           </div>
-          <h3 className="text-lg font-bold text-gray-900 mb-2 line-clamp-1 group-hover:text-emerald-600 transition-colors">
+          <h3 className="text-lg font-bold text-gray-900 mb-2 line-clamp-1 group-hover:text-primary transition-colors">
             {product.name}
           </h3>
           <p className="text-sm text-gray-600 mb-4 line-clamp-2 leading-relaxed">
             {product.desc}
           </p>
           <div className="flex items-center gap-3 mb-4">
-            <span className="text-2xl font-bold text-emerald-600">
+            <span className="text-2xl font-bold text-primary">
               Rs. {product.price.toFixed(2)}
             </span>
             {product.oldPrice && (
@@ -84,7 +84,7 @@ const ProductCard = ({ product, onWishlist, wishlist }) => {
         <button
           onClick={handleAddToCartClick}
           className={`w-full py-3 px-4 rounded-2xl font-semibold text-sm transition-all duration-300
-            bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white shadow-lg hover:shadow-xl transform hover:scale-105 cursor-pointer
+            bg-primary text-white shadow-lg hover:shadow-xl transform hover:scale-105 cursor-pointer
           `}
         >
           View Details to Add to Cart

@@ -132,19 +132,19 @@ export default function Navbar() {
 
             {/* Auth Buttons */}
             <div className="flex items-center space-x-2 ml-4">
+              <NavLink to="/login" className={navLinkStyle}>
                 <button className="flex items-center space-x-1 px-4 py-2 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors duration-200 cursor-pointer">
                   <User className="w-4 h-4" />
-              <NavLink to="/login" className={navLinkStyle}>
                   <span className="text-sm font-medium">Login</span>
-              </NavLink>
                 </button>
+              </NavLink>
 
+                  <NavLink to="/register" >
                 <button className="flex items-center space-x-1 px-4 py-2 bg-green-600 text-white hover:bg-green-700 rounded-md transition-colors duration-200 cursor-pointer">
                   <UserPlus className="w-4 h-4" />
-                  <NavLink to="/register" >
                       <span className="text-sm font-medium">Register</span>
-                  </NavLink>
                 </button>
+                  </NavLink>
             </div>
           </div>
 
