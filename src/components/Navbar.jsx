@@ -57,10 +57,7 @@ export default function Navbar() {
 >
   Little Nursery
 </Link>
-
-
       </div>
-
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             <div className="flex items-baseline space-x-6">
@@ -86,7 +83,7 @@ export default function Navbar() {
                 >
                   <button className="p-3 rounded-2xl border-none bg-gray-100 hover:bg-red-100 transition-colors duration-300 cursor-pointer">
                     <Heart
-                      className={`w-6 h-6 text-gray-600 group-hover:text-red-600 ${
+                      className={`w-6 h-6 text-red-600 group-hover:text-red-600 ${
                         wishlist.length > 0 ? "fill-red-500" : ""
                       }`}
                     />
@@ -114,7 +111,7 @@ export default function Navbar() {
               </div>
 
           
-
+                    
               {/* Order History */}
               <div className="relative group">
                 <Link to="/order-history">
