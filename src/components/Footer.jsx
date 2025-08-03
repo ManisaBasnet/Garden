@@ -4,25 +4,29 @@ import { Facebook, Instagram, Twitter, Sprout } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="bg-green-100 text-green-600 pt-16 pb-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
+    <footer className="bg-white text-green-600 pt-16 pb-10">
+
+      <div className="max-w-9xl mx-auto px-4 sm:px-6 lg:px-15 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
         {/* Logo and Description */}
         <div className="space-y-4">
-          <Link
-            to="/"
-            className="flex items-center gap-3 text-3xl font-extrabold text-green-600 hover:text-green-700 transition-colors"
-          >
-            <Sprout className="w-8 h-8" />
-            <span className="tracking-wide">Little Nursery</span>
-          </Link>
-          <p className="text-sm leading-relaxed max-w-xs italic">
-            The glory of gardening: hands in the dirt, head in the sun, heart with nature.
+  <Link
+    to="/"
+    className="flex items-center gap-3 text-2xl font-bold text-[#45a837]"
+    style={{ fontFamily: "'Dancing Script', cursive" }}
+  >
+    <Sprout className="w-10 h-10" />
+    <span className="tracking-wide">Little Nursery</span>
+  </Link>
+
+
+          <p className="text-sm leading-relaxed max-w-xs  italic text-justify text-green-600 ">
+            A garden is a carefully cultivated space where nature and creativity come together to create beauty, tranquility, and growth. It can be a small backyard oasisA garden is a carefully cultivated space .
           </p>
         </div>
 
         {/* Quick Links */}
         <div>
-          <h3 className="text-lg font-semibold mb-4 border-b border-green-300 pb-2">Quick Links</h3>
+          <h3 className="text-lg font-semibold mb-5 border-b border-green-300 pb-2">Quick Links</h3>
           <nav className="flex flex-col space-y-2 text-sm">
             <Link to="/" className="hover:text-green-700 hover:underline">Home</Link>
             <Link to="/about-us" className="hover:text-green-700 hover:underline">About Us</Link>
@@ -33,7 +37,7 @@ export default function Footer() {
 
         {/* Categories */}
         <div>
-          <h3 className="text-lg font-semibold mb-4 border-b border-green-300 pb-2">Categories</h3>
+          <h3 className="text-lg font-semibold mb-5 border-b border-green-300 pb-2">Categories</h3>
           <ul className="space-y-2 text-sm list-disc list-inside">
             <li className="hover:text-green-700 cursor-pointer">Flower Plants</li>
             <li className="hover:text-green-700 cursor-pointer">Seed Balls</li>
@@ -44,7 +48,7 @@ export default function Footer() {
 
         {/* Contact & Social */}
         <div>
-          <h3 className="text-lg font-semibold mb-4 border-b border-green-300 pb-2">Connect With Us</h3>
+          <h3 className="text-lg font-semibold mb-5 border-b border-green-300 pb-2">Connect With Us</h3>
           <div className="space-y-3 text-sm">
             <div className="flex items-center gap-2">
               <MailIcon className="w-5 h-5 text-green-600" />
