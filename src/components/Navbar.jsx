@@ -1,6 +1,4 @@
 
-"use client";
-
 import { useState, useContext } from "react";
 import {
   Menu,
@@ -45,14 +43,22 @@ export default function Navbar() {
 
   return (
     <nav className="bg-white pt-4 shadow-lg sticky top-0 z-50">
-  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div className="max-w-9xl mx-auto px-4 sm:px-6 lg:px-8">
     <div className="flex justify-between items-center h-16">
       {/* Logo */}
       <div className="flex items-center space-x-2">
         <div className="flex items-center justify-center w-10 h-10 bg-green-600 rounded-full">
           <Leaf className="w-6 h-6 text-white" />
         </div>
-        <Link to="/" className="text-2xl font-bold text-green-800"> Little Nursery</Link>
+       <Link
+  to="/"
+  className="text-2xl font-bold text-[#45a837]"
+  style={{ fontFamily: "'Dancing Script', cursive" }}
+>
+  Little Nursery
+</Link>
+
+
       </div>
 
           {/* Desktop Navigation */}

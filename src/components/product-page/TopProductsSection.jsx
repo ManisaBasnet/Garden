@@ -19,11 +19,12 @@ const TopProductsSection = ({ allProducts = [], onWishlist, wishlist }) => {
         <div className="flex items-center justify-between mb-8">
           <h2 className="text-3xl font-bold text-gray-900 text-center sm:text-left">Top Products</h2>
           <button
-            onClick={() => setShowMoreTop(!showMoreTop)}
-            className="text-emerald-600 hover:text-emerald-700 font-medium text-sm hover:underline transition-colors cursor-pointer"
-          >
-            {showMoreTop ? 'View Less ←' : 'View All →'}
-          </button>
+  onClick={() => setShowMoreTop(!showMoreTop)}
+  className="bg-green-600 hover:bg-green-700 text-white font-medium text-sm px-4 py-2 rounded transition-colors cursor-pointer"
+>
+  {showMoreTop ? 'View Less ←' : 'View All →'}
+</button>
+
         </div>
 
         <ProductGrid

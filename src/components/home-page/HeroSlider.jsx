@@ -185,8 +185,20 @@ const HeroSlider = ({ slides, isLoading, setIsLoading }) => {
               className="w-full h-full object-cover brightness-75"
               draggable={false}
             />
-            <div className="absolute inset-0 bg-black/60 flex flex-col justify-center items-start px-10 md:px-24 text-white">
-              <h1 className="text-4xl md:text-6xl font-bold mb-4 max-w-2xl drop-shadow-lg">
+            <div className="absolute  inset-0 bg-black/60 flex flex-col justify-center items-start px-8 md:px-8 text-white">
+              {/* <h1 className="text-4xl md:text-6xl font-bold mb-4 max-w-2xl drop-shadow-lg">
+                {slide.title}
+              </h1>
+              <p className="text-lg md:text-xl mb-6 max-w-xl drop-shadow-md">
+                {slide.subtitle}
+              </p>
+              <Link to={slide.link} className='cursor-pointer'>
+                 <button className="bg-[#45a837] hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-full transition cursor-pointer">
+                {slide.buttonText}
+              </button>
+              </Link> */}
+              <div className=''>
+                <h1 className="text-4xl md:text-6xl font-bold mb-4 max-w-2xl drop-shadow-lg">
                 {slide.title}
               </h1>
               <p className="text-lg md:text-xl mb-6 max-w-xl drop-shadow-md">
@@ -197,6 +209,7 @@ const HeroSlider = ({ slides, isLoading, setIsLoading }) => {
                 {slide.buttonText}
               </button>
               </Link>
+              </div>
              
             </div>
           </div>
