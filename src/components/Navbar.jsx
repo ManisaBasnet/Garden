@@ -47,16 +47,17 @@ export default function Navbar() {
     <div className="flex justify-between items-center h-16">
       {/* Logo */}
       <div className="flex items-center space-x-2">
-        <div className="flex items-center justify-center w-10 h-10 bg-green-600 rounded-full">
+        <Link to="/" className="flex items-center justify-center w-10 h-10 bg-green-600 rounded-full">
           <Leaf className="w-6 h-6 text-white" />
-        </div>
-       <Link
-  to="/"
-  className="text-2xl font-bold text-[#45a837]"
-  style={{ fontFamily: "'Dancing Script', cursive" }}
->
-  Little Nursery
-</Link>
+        </Link>
+
+        <Link
+          to="/"
+          className="text-2xl font-bold text-[#45a837]"
+          style={{ fontFamily: "'Dancing Script', cursive" }}
+        >
+          Little Nursery
+        </Link>
       </div>
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
