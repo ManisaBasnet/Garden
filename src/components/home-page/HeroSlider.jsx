@@ -185,7 +185,7 @@ const HeroSlider = ({ slides, isLoading, setIsLoading }) => {
               className="w-full h-full object-cover brightness-75"
               draggable={false}
             />
-            <div className="absolute  inset-0 bg-black/60 flex flex-col justify-center items-start px-8 md:px-8 text-white">
+            <div className="absolute  inset-0 bg-black/60 flex flex-col justify-center items-start px-15 md:px-15 text-white">
               {/* <h1 className="text-4xl md:text-6xl font-bold mb-4 max-w-2xl drop-shadow-lg">
                 {slide.title}
               </h1>
