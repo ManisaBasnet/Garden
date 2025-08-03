@@ -35,7 +35,7 @@ const ItemSection = () => {
   return (
     <>
       <section className="py-16 px-20 bg-gray-50">
-        <div className="w-full mx-auto max-w-7xl">
+        <div className="w-full mx-auto ">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
               Everything for Your Garden
