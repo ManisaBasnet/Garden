@@ -22,8 +22,8 @@ const CategoryFilter = ({ selectedCategory, setSelectedCategory, allProducts, fi
             onClick={() => setSelectedCategory(category)}
             className={`px-6 py-3 rounded-2xl font-medium transition-all duration-300 ${
               selectedCategory === category
-                ? "bg-gradient-to-r from-emerald-500 to-emerald-600 text-white shadow-lg shadow-emerald-200"
-                : "bg-white text-gray-600 hover:bg-emerald-50 hover:text-emerald-600 border border-gray-200 hover:border-emerald-200"
+                ? "bg-gradient-to-r bg-primary text-white shadow-lg shadow-emerald-200"
+                : "bg-white text-gray-600 hover:bg-emerald-50 hover:text-primary border-gray-200 hover:border-primary"
             }`}
           >
             {category}
