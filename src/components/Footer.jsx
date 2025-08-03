@@ -4,87 +4,103 @@ import { Facebook, Instagram, Twitter, Sprout } from "lucide-react";
 
 export default function Footer() {
   return (
-
-    <footer className="bg-green-50 py-12 md:py-16 text-gray-700">
-      <div className="container mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
-        {/* Brand/Logo Section */}
-        <div className="flex flex-col items-start space-y-4">
-          <Link href="#" className="flex items-center gap-2 text-lg font-bold text-green-700">
-            <Sprout className="w-6 h-6" />
-            <span>Little  Nursery</span>
+    <footer className="bg-green-100 text-green-600 pt-16 pb-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
+        {/* Logo and Description */}
+        <div className="space-y-4">
+          <Link
+            to="/"
+            className="flex items-center gap-3 text-3xl font-extrabold text-green-600 hover:text-green-700 transition-colors"
+          >
+            <Sprout className="w-8 h-8" />
+            <span className="tracking-wide">Little Nursery</span>
           </Link>
-          <p className="text-sm text-gray-600 text-justify">
+          <p className="text-sm leading-relaxed max-w-xs italic">
             The glory of gardening: hands in the dirt, head in the sun, heart with nature.
           </p>
         </div>
 
-        {/* Navigation Links */}
-        <div className="grid gap-2">
-          <h3 className="text-md font-semibold text-gray-800 mb-2">Quick Links</h3>
-          <Link to="/" className="text-sm hover:underline underline-offset-4">Home</Link>
-          <Link to="/about-us" className="text-sm hover:underline underline-offset-4">About Us</Link>
-          <Link to="/Products" className="text-sm hover:underline underline-offset-4">Our Products</Link>
-          <Link to="/contact-us" className="text-sm hover:underline underline-offset-4">Contact Us</Link>
-        </div>
-{/*  */}
-        {/* Resources Links */}
-        <div className="grid gap-2">
-          <h3 className="text-md font-semibold text-gray-800 mb-2">Categories</h3>
-         <ul className="space-y-2 text-sm">
-          <li >Flower Plants</li>
-          <li >Seed Balls</li>
-          <li >Vegetable Plants</li>
-          <li >Return Gits</li>
-        </ul>
-
+        {/* Quick Links */}
+        <div>
+          <h3 className="text-lg font-semibold mb-4 border-b border-green-300 pb-2">Quick Links</h3>
+          <nav className="flex flex-col space-y-2 text-sm">
+            <Link to="/" className="hover:text-green-700 hover:underline">Home</Link>
+            <Link to="/about-us" className="hover:text-green-700 hover:underline">About Us</Link>
+            <Link to="/products" className="hover:text-green-700 hover:underline">Our Products</Link>
+            <Link to="/contact-us" className="hover:text-green-700 hover:underline">Contact Us</Link>
+          </nav>
         </div>
 
-        {/* Contact & Social Media */}
-        <div className="grid gap-4">
-          <h3 className="text-md font-semibold text-gray-800 mb-2">Connect With Us</h3>
-          <div className="flex items-center gap-2 text-sm">
-            <MailIcon className="w-4 h-4" />
-            <span>info@littlenursery.com</span>
+        {/* Categories */}
+        <div>
+          <h3 className="text-lg font-semibold mb-4 border-b border-green-300 pb-2">Categories</h3>
+          <ul className="space-y-2 text-sm list-disc list-inside">
+            <li className="hover:text-green-700 cursor-pointer">Flower Plants</li>
+            <li className="hover:text-green-700 cursor-pointer">Seed Balls</li>
+            <li className="hover:text-green-700 cursor-pointer">Vegetable Plants</li>
+            <li className="hover:text-green-700 cursor-pointer">Return Gifts</li>
+          </ul>
+        </div>
+
+        {/* Contact & Social */}
+        <div>
+          <h3 className="text-lg font-semibold mb-4 border-b border-green-300 pb-2">Connect With Us</h3>
+          <div className="space-y-3 text-sm">
+            <div className="flex items-center gap-2">
+              <MailIcon className="w-5 h-5 text-green-600" />
+              <a href="mailto:info@littlenursery.com" className="hover:text-green-700 underline">
+                info@littlenursery.com
+              </a>
+            </div>
+            <div className="flex items-center gap-2">
+              <PhoneIcon className="w-5 h-5 text-green-600" />
+              <a href="tel:+1234567890" className="hover:text-green-700 underline">
+                (123) 456-7890
+              </a>
+            </div>
           </div>
-          <div className="flex items-center gap-2 text-sm">
-            <PhoneIcon className="w-4 h-4" />
-            <span>(123) 456-7890</span>
-          </div>
-          <div className="flex gap-4 mt-2">
-            <Link href="#" aria-label="Facebook" className="text-gray-600 hover:text-green-600">
-              <Facebook className="w-5 h-5" />
-            </Link>
-            <Link href="#" aria-label="Instagram" className="text-gray-600 hover:text-green-600">
-              <Instagram className="w-5 h-5" />
-            </Link>
-            <Link href="#" aria-label="Twitter" className="text-gray-600 hover:text-green-600">
-              <Twitter className="w-5 h-5" />
-            </Link>
+
+          <div className="flex gap-4 mt-6">
+            <SocialIcon href="#" label="Facebook" Icon={Facebook} />
+            <SocialIcon href="#" label="Instagram" Icon={Instagram} />
+            <SocialIcon href="#" label="Twitter" Icon={Twitter} />
           </div>
         </div>
       </div>
 
-      {/* Copyright Section */}
-      <div className="border-t border-gray-200 mt-8 pt-8 text-center text-sm text-gray-500">
-        <p>&copy; {new Date().getFullYear()} Little Nursery. All rights reserved.</p>
+      {/* Footer Bottom */}
+      <div className="mt-10 border-t pt-6 text-center text-sm text-green-600 font-medium">
+        &copy; {new Date().getFullYear()} Little Nursery. All rights reserved.
       </div>
     </footer>
   );
-
 }
 
+// Social Icon Reusable Component
+function SocialIcon({ href, label, Icon, className }) {
+  return (
+    <a
+      href={href}
+      aria-label={label}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`p-2 rounded-full text-green-600 hover:bg-green-600 hover:text-white transition-all duration-300 shadow ${className}`}
+    >
+      <Icon className="w-5 h-5" />
+    </a>
+  );
+}
+
+// Mail Icon
 function MailIcon(props) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
+      className="w-5 h-5"
       fill="none"
+      viewBox="0 0 24 24"
       stroke="currentColor"
       strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
       {...props}
     >
       <rect width="20" height="16" x="2" y="4" rx="2" />
@@ -93,21 +109,19 @@ function MailIcon(props) {
   );
 }
 
+// Phone Icon
 function PhoneIcon(props) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
+      className="w-5 h-5"
       fill="none"
+      viewBox="0 0 24 24"
       stroke="currentColor"
       strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
       {...props}
     >
-      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.65A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-    </svg>
-  );
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.19 19a19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2 4.11 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+    </svg>
+  );
 }
