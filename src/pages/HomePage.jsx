@@ -60,12 +60,12 @@ export default function Home() {
         <WhyChooseSection />
 
         {/* 📘 About Us & Services Section */}
-        <Intro />
+        {/* <Intro />
         <Mission />
         <ItemSection />
         <Service />
         <Team />
-        <Stats />
+        <Stats /> */}
 
         {/* 🧠 Category Filter Section */}
         <div className="px-6 md:px-16 mt-4">
