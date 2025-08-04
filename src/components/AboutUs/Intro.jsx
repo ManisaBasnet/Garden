@@ -13,7 +13,7 @@ const Intro = () => {
   };
 
   return (
-    <section className="relative py-20 px-20">
+    <section className="relative py-20 px-14">
       <div className="w-full mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Side Text */}
