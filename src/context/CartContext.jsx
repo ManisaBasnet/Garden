@@ -1,6 +1,6 @@
 
 import { createContext, useState, useEffect } from "react";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import { allProducts as allProductsData } from "../data/ProductsPage/product.js"; //
 
 // creating the 'CartContext'
@@ -275,7 +275,7 @@ export const ContextProvider = (props) => {
   }; //
 
   return <>
-  {/* <ToastContainer /> */}
+
   <CartContext.Provider value={contextValue}>{props.children}</CartContext.Provider>;
   </>
 };
