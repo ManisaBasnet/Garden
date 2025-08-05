@@ -34,7 +34,7 @@ const ProductCard = ({ product, onWishlist, wishlist }) => {
           className={`w-5 h-5 transition-all duration-300 ${
             isWishlisted
               ? "fill-red-500 text-red-500 scale-110"
-              : "text-gray-400 group-hover/heart:text-red-500 group-hover/heart:scale-110"
+              : "text-gray-400 group-hover/heart:text-red-500 group-hover/heart:scale-110 cursor-pointer"
           }`}
         />
       </button>
@@ -87,7 +87,7 @@ const ProductCard = ({ product, onWishlist, wishlist }) => {
             bg-primary text-white shadow-lg hover:shadow-xl transform hover:scale-105 cursor-pointer
           `}
         >
-          View Details to Add to Cart
+          View Details to Add to Cart 
         </button>
       </div>
     </div>

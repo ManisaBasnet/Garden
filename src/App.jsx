@@ -59,6 +59,7 @@ const App = () => {
                   <Route path='/about-us' element={<AboutContactPage />} />
                   <Route path='/contact-us' element={<ContactPage />} />
                   <Route  path='*' element={<NoPage />} />
+              
                 </Route>  
               </Routes>
             {/* </BrowserRouter> */}
