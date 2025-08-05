@@ -38,6 +38,7 @@ const ProductDetailPage = () => {
     }
   }, [id, navigate, getProductById]); // dependencies: id, navigate, and getProductById (from context)
 
+
   // Handle case where product is not yet loaded or not found
   if (!product) {
     return (
@@ -160,7 +161,7 @@ const ProductDetailPage = () => {
                 className="bg-emerald-600 flex items-center justify-center gap-2 text-white px-6 py-3 rounded-lg hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-colors duration-300 text-lg font-semibold cursor-pointer"
               >
                 <ShoppingCart className="size-6" />
-                Add to Cart
+                Add to Cart  
               </button>
               <button
                 onClick={handleToggleWishlist}
