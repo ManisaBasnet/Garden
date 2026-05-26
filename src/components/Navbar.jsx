@@ -1,4 +1,3 @@
-
 import { useState, useContext } from "react";
 import {
   Menu,
@@ -14,7 +13,6 @@ import { Link, NavLink } from "react-router-dom";
 import { CartContext } from "../context/CartContext"; // Adjust the path if needed
 
 export default function Navbar() {
-
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const { wishlist, totalItemsInCart, orderHistory } = useContext(CartContext);
@@ -33,7 +31,9 @@ export default function Navbar() {
 
   const navLinkStyle = ({ isActive }) =>
     `cursor-pointer font-medium transition px-2 py-1 ${
-      isActive ? "text-green-600 font-semibold  " : "text-black hover:text-green-600"
+      isActive
+        ? "text-green-600 font-semibold  "
+        : "text-black hover:text-green-600"
     }`;
 
   const mobileNavLinkStyle = ({ isActive }) =>
@@ -43,22 +43,25 @@ export default function Navbar() {
 
   return (
     <nav className="bg-white pt-4 shadow-lg sticky top-0 z-50">
-  <div className="max-w-9xl mx-auto px-10 sm:px-10 lg:px-15">
-    <div className="flex justify-between items-center h-16">
-      {/* Logo */}
-      <div className="flex items-center space-x-2">
-        <Link to="/" className="flex items-center justify-center w-10 h-10 bg-green-600 rounded-full">
-          <Leaf className="w-6 h-6 text-white" />
-        </Link>
+      <div className="max-w-9xl mx-auto px-10 sm:px-10 lg:px-15">
+        <div className="flex justify-between items-center h-16">
+          {/* Logo */}
+          <div className="flex items-center space-x-2">
+            <Link
+              to="/"
+              className="flex items-center justify-center w-10 h-10 bg-green-600 rounded-full"
+            >
+              <Leaf className="w-6 h-6 text-white" />
+            </Link>
 
-        <Link
-          to="/"
-          className="text-2xl font-bold text-[#45a837]"
-          style={{ fontFamily: "'Dancing Script', cursive" }}
-        >
-          Little Nursery
-        </Link>
-      </div>
+            <Link
+              to="/"
+              className="text-2xl font-bold text-[#45a837]"
+              style={{ fontFamily: "'-Dancing Script', cursive" }}
+            >
+              Little Nursery
+            </Link>
+          </div>
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             <div className="flex items-baseline space-x-6">
@@ -78,10 +81,7 @@ export default function Navbar() {
             <div className="flex items-center space-x-4">
               {/* Wishlist */}
               <div className="relative group">
-                <NavLink 
-                  to="/wishlist"
-                  className={navLinkStyle}  
-                >
+                <NavLink to="/wishlist" className={navLinkStyle}>
                   <button className="p-3 rounded-2xl border-none bg-gray-100 hover:bg-red-100 transition-colors duration-300 cursor-pointer">
                     <Heart
                       className={`w-6 h-6 text-red-600 group-hover:text-red-600 ${
@@ -111,8 +111,6 @@ export default function Navbar() {
                 </Link>
               </div>
 
-          
-                    
               {/* Order History */}
               <div className="relative group">
                 <Link to="/order-history">
@@ -137,19 +135,19 @@ export default function Navbar() {
                 </button>
               </NavLink>
 
-                  <NavLink to="/register" >
+              <NavLink to="/register">
                 <button className="flex items-center space-x-1 px-4 py-2 bg-green-600 text-white hover:bg-green-700 rounded-md transition-colors duration-200 cursor-pointer">
                   <UserPlus className="w-4 h-4" />
-                      <span className="text-sm font-medium">Register</span>
+                  <span className="text-sm font-medium">Register</span>
                 </button>
-                  </NavLink>
+              </NavLink>
             </div>
           </div>
 
           {/* Mobile menu button */}
           <div className="md:hidden flex items-center space-x-3">
             {/* Quick access mobile cart icon */}
-            <NavLink to="/shopping-cart"  className={mobileNavLinkStyle}>
+            <NavLink to="/shopping-cart" className={mobileNavLinkStyle}>
               <ShoppingCart className="w-6 h-6 text-gray-700 hover:text-green-600" />
               {totalItemsInCart > 0 && (
                 <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center transform translate-x-1/2 -translate-y-1/2">
@@ -267,5 +265,3 @@ export default function Navbar() {
     </nav>
   );
 }
-
-
